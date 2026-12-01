@@ -31,15 +31,24 @@ public class FaqService {
         return faqDao.search(keyword, idService);
     }
 
+    public List<Faq> searchFaq(String keyword, String categorie, Integer idService) {
+        return faqDao.search(keyword, categorie, idService);
+    }
+
     public Optional<Faq> getById(int id) {
         return faqDao.findById(id);
     }
 
     public Faq createFaq(String question, String reponse, boolean publiee, Integer idService, int ordre) {
+        return createFaq("Général", question, reponse, publiee, idService, ordre);
+    }
+
+    public Faq createFaq(String categorie, String question, String reponse, boolean publiee, Integer idService, int ordre) {
         if (question == null || question.isBlank() || reponse == null || reponse.isBlank()) {
             throw new IllegalArgumentException("La question et la réponse sont obligatoires.");
         }
         Faq faq = new Faq(question.trim(), reponse.trim(), publiee, idService, ordre);
+        faq.setCategorie(categorie != null && !categorie.isBlank() ? categorie.trim() : "Général");
         return faqDao.create(faq);
     }
 

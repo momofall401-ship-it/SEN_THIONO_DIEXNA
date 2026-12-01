@@ -108,9 +108,25 @@ public class DatabaseConfig {
                 executeSqlResource(conn, "/db/schema.sql");
                 executeSqlResource(conn, "/db/seed_data.sql");
                 logger.info("Schéma et données initiales insérés avec succès !");
+            } else {
+                ensureCategorieColumn(conn, "demarche", "Identité et documents personnels", "titre");
+                ensureCategorieColumn(conn, "faq", "Général", "id");
             }
         } catch (SQLException e) {
             logger.error("Erreur lors de la vérification/initialisation des tables : ", e);
+        }
+    }
+
+    private static void ensureCategorieColumn(Connection conn, String tableName, String defaultValue, String afterColumn) {
+        try (Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery("SHOW COLUMNS FROM `" + tableName + "` LIKE 'categorie'")) {
+            if (!rs.next()) {
+                stmt.executeUpdate("ALTER TABLE `" + tableName + "` ADD COLUMN `categorie` VARCHAR(100) NOT NULL DEFAULT '"
+                        + defaultValue.replace("'", "''") + "' AFTER `" + afterColumn + "`");
+                logger.info("Colonne 'categorie' ajoutée automatiquement à la table {}.", tableName);
+            }
+        } catch (SQLException e) {
+            logger.warn("Vérification colonne categorie sur {} ignorée : {}", tableName, e.getMessage());
         }
     }
 

@@ -26,18 +26,19 @@ public class FaqDaoImpl implements FaqDao {
 
     @Override
     public Faq create(Faq faq) {
-        String sql = "INSERT INTO faq (question, reponse, publiee, id_service, ordre) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO faq (categorie, question, reponse, publiee, id_service, ordre) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            ps.setString(1, faq.getQuestion());
-            ps.setString(2, faq.getReponse());
-            ps.setInt(3, faq.isPubliee() ? 1 : 0);
+            ps.setString(1, faq.getCategorie() != null && !faq.getCategorie().isBlank() ? faq.getCategorie() : "Général");
+            ps.setString(2, faq.getQuestion());
+            ps.setString(3, faq.getReponse());
+            ps.setInt(4, faq.isPubliee() ? 1 : 0);
             if (faq.getIdService() != null && faq.getIdService() > 0) {
-                ps.setInt(4, faq.getIdService());
+                ps.setInt(5, faq.getIdService());
             } else {
-                ps.setNull(4, Types.INTEGER);
+                ps.setNull(5, Types.INTEGER);
             }
-            ps.setInt(5, faq.getOrdre());
+            ps.setInt(6, faq.getOrdre());
 
             ps.executeUpdate();
             try (ResultSet rs = ps.getGeneratedKeys()) {
@@ -103,6 +104,11 @@ public class FaqDaoImpl implements FaqDao {
 
     @Override
     public List<Faq> search(String keyword, Integer idService) {
+        return search(keyword, null, idService);
+    }
+
+    @Override
+    public List<Faq> search(String keyword, String categorie, Integer idService) {
         List<Faq> list = new ArrayList<>();
         StringBuilder sql = new StringBuilder(SELECT_BASE);
         sql.append("WHERE f.publiee = 1 ");
@@ -112,13 +118,19 @@ public class FaqDaoImpl implements FaqDao {
             sql.append("AND (f.id_service = ? OR f.id_service IS NULL) ");
             params.add(idService);
         }
+        if (categorie != null && !categorie.isBlank()) {
+            sql.append("AND f.categorie = ? ");
+            params.add(categorie);
+        }
         if (keyword != null && !keyword.isBlank()) {
-            sql.append("AND (LOWER(f.question) LIKE ? OR LOWER(f.reponse) LIKE ?) ");
+            sql.append("AND (LOWER(f.question) LIKE ? OR LOWER(f.reponse) LIKE ? OR LOWER(f.categorie) LIKE ? OR LOWER(s.nom) LIKE ?) ");
             String term = "%" + keyword.toLowerCase().trim() + "%";
             params.add(term);
             params.add(term);
+            params.add(term);
+            params.add(term);
         }
-        sql.append("ORDER BY f.ordre ASC");
+        sql.append("ORDER BY f.ordre ASC, f.id ASC");
 
         try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql.toString())) {
@@ -138,19 +150,20 @@ public class FaqDaoImpl implements FaqDao {
 
     @Override
     public boolean update(Faq faq) {
-        String sql = "UPDATE faq SET question = ?, reponse = ?, publiee = ?, id_service = ?, ordre = ? WHERE id = ?";
+        String sql = "UPDATE faq SET categorie = ?, question = ?, reponse = ?, publiee = ?, id_service = ?, ordre = ? WHERE id = ?";
         try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, faq.getQuestion());
-            ps.setString(2, faq.getReponse());
-            ps.setInt(3, faq.isPubliee() ? 1 : 0);
+            ps.setString(1, faq.getCategorie() != null && !faq.getCategorie().isBlank() ? faq.getCategorie() : "Général");
+            ps.setString(2, faq.getQuestion());
+            ps.setString(3, faq.getReponse());
+            ps.setInt(4, faq.isPubliee() ? 1 : 0);
             if (faq.getIdService() != null && faq.getIdService() > 0) {
-                ps.setInt(4, faq.getIdService());
+                ps.setInt(5, faq.getIdService());
             } else {
-                ps.setNull(4, Types.INTEGER);
+                ps.setNull(5, Types.INTEGER);
             }
-            ps.setInt(5, faq.getOrdre());
-            ps.setInt(6, faq.getId());
+            ps.setInt(6, faq.getOrdre());
+            ps.setInt(7, faq.getId());
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             logger.error("Erreur update faq : {}", e.getMessage());
@@ -174,6 +187,7 @@ public class FaqDaoImpl implements FaqDao {
     private Faq mapResultSet(ResultSet rs) throws SQLException {
         Faq f = new Faq();
         f.setId(rs.getInt("id"));
+        f.setCategorie(rs.getString("categorie"));
         f.setQuestion(rs.getString("question"));
         f.setReponse(rs.getString("reponse"));
         f.setPubliee(rs.getInt("publiee") == 1);

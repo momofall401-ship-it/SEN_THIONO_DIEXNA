@@ -26,11 +26,13 @@ import java.util.ResourceBundle;
 public class AdminDemarchesController implements Initializable {
 
     @FXML private TextField searchField;
+    @FXML private ComboBox<String> categoryFilterCombo;
     @FXML private ComboBox<StatutPublication> statusFilterCombo;
     @FXML private TableView<Demarche> demarchesTable;
 
     @FXML private TableColumn<Demarche, Number> colId;
     @FXML private TableColumn<Demarche, String> colTitre;
+    @FXML private TableColumn<Demarche, String> colCategorie;
     @FXML private TableColumn<Demarche, String> colService;
     @FXML private TableColumn<Demarche, String> colFrais;
     @FXML private TableColumn<Demarche, String> colDelai;
@@ -44,6 +46,12 @@ public class AdminDemarchesController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         setupTable();
+        List<String> categories = new ArrayList<>();
+        categories.add("Toutes les catégories");
+        categories.addAll(DemarcheService.CATEGORIES_OFFICIELLES);
+        categoryFilterCombo.setItems(FXCollections.observableArrayList(categories));
+        categoryFilterCombo.setOnAction(e -> handleFilter());
+
         statusFilterCombo.setItems(FXCollections.observableArrayList(StatutPublication.values()));
         statusFilterCombo.setOnAction(e -> handleFilter());
         searchField.setOnAction(e -> handleFilter());
@@ -53,6 +61,9 @@ public class AdminDemarchesController implements Initializable {
     private void setupTable() {
         colId.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().getId()));
         colTitre.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTitre()));
+        colCategorie.setCellValueFactory(c -> new SimpleStringProperty(
+                c.getValue().getCategorie() != null ? c.getValue().getCategorie() : "-"
+        ));
         colService.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNomService()));
         colFrais.setCellValueFactory(c -> new SimpleStringProperty(
                 c.getValue().getFraisIndicatifs() != null ? c.getValue().getFraisIndicatifs() : "Gratuit"
@@ -140,22 +151,27 @@ public class AdminDemarchesController implements Initializable {
     @FXML
     public void handleReset() {
         searchField.clear();
+        categoryFilterCombo.setValue(null);
         statusFilterCombo.setValue(null);
         applyFilter();
     }
 
     private void applyFilter() {
         String query = searchField.getText() != null ? searchField.getText().toLowerCase().trim() : "";
+        String selectedCat = categoryFilterCombo.getValue();
+        boolean filterCat = selectedCat != null && !"Toutes les catégories".equals(selectedCat);
         StatutPublication selectedStatus = statusFilterCombo.getValue();
 
         List<Demarche> filtered = allDemarches.stream().filter(d -> {
             boolean matchQuery = query.isEmpty() ||
                     d.getTitre().toLowerCase().contains(query) ||
+                    (d.getCategorie() != null && d.getCategorie().toLowerCase().contains(query)) ||
                     (d.getNomService() != null && d.getNomService().toLowerCase().contains(query));
 
+            boolean matchCategory = !filterCat || selectedCat.equalsIgnoreCase(d.getCategorie());
             boolean matchStatus = (selectedStatus == null) || (d.getStatutPublication() == selectedStatus);
 
-            return matchQuery && matchStatus;
+            return matchQuery && matchCategory && matchStatus;
         }).toList();
 
         demarchesTable.setItems(FXCollections.observableArrayList(filtered));
@@ -203,6 +219,12 @@ public class AdminDemarchesController implements Initializable {
         TextField titreTf = new TextField(existing != null ? existing.getTitre() : "");
         titreTf.setPromptText("Titre officiel de la démarche");
 
+        ComboBox<String> categorieCombo = new ComboBox<>(FXCollections.observableArrayList(DemarcheService.CATEGORIES_OFFICIELLES));
+        categorieCombo.setEditable(true);
+        categorieCombo.setValue(existing != null && existing.getCategorie() != null
+                ? existing.getCategorie()
+                : DemarcheService.CATEGORIES_OFFICIELLES.get(0));
+
         TextArea descTa = new TextArea(existing != null ? existing.getDescription() : "");
         descTa.setPromptText("Description détaillée...");
         descTa.setPrefRowCount(3);
@@ -236,23 +258,26 @@ public class AdminDemarchesController implements Initializable {
         grid.add(new Label("Titre * :"), 0, 0);
         grid.add(titreTf, 1, 0);
 
-        grid.add(new Label("Service * :"), 0, 1);
-        grid.add(serviceCombo, 1, 1);
+        grid.add(new Label("Catégorie * :"), 0, 1);
+        grid.add(categorieCombo, 1, 1);
 
-        grid.add(new Label("Statut publication :"), 0, 2);
-        grid.add(pubCombo, 1, 2);
+        grid.add(new Label("Service * :"), 0, 2);
+        grid.add(serviceCombo, 1, 2);
 
-        grid.add(new Label("Frais :"), 0, 3);
-        grid.add(fraisTf, 1, 3);
+        grid.add(new Label("Statut publication :"), 0, 3);
+        grid.add(pubCombo, 1, 3);
 
-        grid.add(new Label("Délai :"), 0, 4);
-        grid.add(delaiTf, 1, 4);
+        grid.add(new Label("Frais :"), 0, 4);
+        grid.add(fraisTf, 1, 4);
 
-        grid.add(new Label("Description * :"), 0, 5);
-        grid.add(descTa, 1, 5);
+        grid.add(new Label("Délai :"), 0, 5);
+        grid.add(delaiTf, 1, 5);
 
-        grid.add(new Label("Conditions :"), 0, 6);
-        grid.add(condTa, 1, 6);
+        grid.add(new Label("Description * :"), 0, 6);
+        grid.add(descTa, 1, 6);
+
+        grid.add(new Label("Conditions :"), 0, 7);
+        grid.add(condTa, 1, 7);
 
         dialog.getDialogPane().setContent(grid);
 
@@ -262,6 +287,10 @@ public class AdminDemarchesController implements Initializable {
                 AlertUtil.showError("Champs requis", "Le titre et le service sont obligatoires.");
                 return;
             }
+
+            String selectedCategory = (categorieCombo.getEditor().getText() != null && !categorieCombo.getEditor().getText().isBlank())
+                    ? categorieCombo.getEditor().getText().trim()
+                    : DemarcheService.CATEGORIES_OFFICIELLES.get(0);
 
             try {
                 if (existing == null) {
@@ -274,10 +303,12 @@ public class AdminDemarchesController implements Initializable {
                             serviceCombo.getValue().getId(),
                             pubCombo.getValue()
                     );
+                    d.setCategorie(selectedCategory);
                     demarcheService.createDemarche(d, null, null);
                     AlertUtil.showInfo("Démarche créée", "La démarche a été ajoutée avec succès.");
                 } else {
                     existing.setTitre(titreTf.getText().trim());
+                    existing.setCategorie(selectedCategory);
                     existing.setDescription(descTa.getText().trim());
                     existing.setConditions(condTa.getText().trim());
                     existing.setDelaiEstime(delaiTf.getText().trim());

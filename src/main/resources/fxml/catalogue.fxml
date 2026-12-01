@@ -12,21 +12,28 @@
     <VBox spacing="20.0" style="-fx-padding: 24px;">
         <!-- Header & Search Controls -->
         <VBox spacing="14.0" styleClass="card">
-            <Label text="Catalogue des démarches administratives" styleClass="title-large"/>
-            <Label text="Recherchez les démarches officielles, consultez les pièces nécessaires et préparez vos dossiers." styleClass="text-muted"/>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <Label text="Catalogue des démarches administratives" styleClass="title-large"/>
+                    <Label text="22 démarches officielles organisées en 5 catégories — consultez les pièces requises et préparez vos dossiers." styleClass="text-muted" wrapText="true"/>
+                </VBox>
+                <Label fx:id="resultCountLabel" text="Chargement..." style="-fx-font-weight: bold; -fx-text-fill: #0f5132; -fx-font-size: 13px;"/>
+            </HBox>
 
-            <HBox spacing="12.0" alignment="CENTER_LEFT">
-                <TextField fx:id="searchField" promptText="Recherche par mot-clé (titre, mot-clé, ministère...)"
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Rechercher par titre, catégorie, mot-clé, service..."
                            HBox.hgrow="ALWAYS" style="-fx-padding: 9px 12px;"/>
-                <ComboBox fx:id="serviceFilterCombo" promptText="Tous les services" prefWidth="250.0"/>
+                <ComboBox fx:id="categoryFilterCombo" promptText="Toutes les catégories" prefWidth="220.0"/>
+                <ComboBox fx:id="serviceFilterCombo" promptText="Tous les services" prefWidth="220.0"/>
                 <Button text="Rechercher" onAction="#handleSearch" styleClass="btn-primary"/>
                 <Button text="Réinitialiser" onAction="#handleReset" styleClass="btn-secondary"/>
             </HBox>
 
-            <Label fx:id="resultCountLabel" text="Chargement..." style="-fx-font-weight: bold; -fx-text-fill: #0f5132;"/>
+            <!-- Quick Category Chips -->
+            <FlowPane fx:id="categoryTabsPane" hgap="8.0" vgap="8.0"/>
         </VBox>
 
-        <!-- Démarches Cards Container -->
-        <FlowPane fx:id="demarchesContainer" hgap="18.0" vgap="18.0"/>
+        <!-- Categories & Démarches Container -->
+        <VBox fx:id="categoriesContainer" spacing="22.0"/>
     </VBox>
 </ScrollPane>

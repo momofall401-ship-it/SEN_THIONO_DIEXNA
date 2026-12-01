@@ -13,6 +13,14 @@ import java.util.Optional;
 
 public class DemarcheService {
 
+    public static final List<String> CATEGORIES_OFFICIELLES = List.of(
+            "Identité et documents personnels",
+            "État civil et certificats",
+            "Entreprises et commerce",
+            "Urbanisme et foncier",
+            "Transport et véhicules"
+    );
+
     private final DemarcheDao demarcheDao;
 
     public DemarcheService() {
@@ -30,6 +38,10 @@ public class DemarcheService {
 
     public List<Demarche> searchDemarches(String keyword, Integer idService) {
         return demarcheDao.searchPublished(keyword, idService);
+    }
+
+    public List<Demarche> searchDemarches(String keyword, String categorie, Integer idService) {
+        return demarcheDao.searchPublished(keyword, categorie, idService);
     }
 
     public Optional<Demarche> getDemarcheById(int id) {

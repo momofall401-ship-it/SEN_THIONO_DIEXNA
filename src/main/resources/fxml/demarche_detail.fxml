@@ -19,7 +19,8 @@
 
         <!-- Main Information Card -->
         <VBox spacing="14.0" styleClass="card">
-            <VBox spacing="4.0">
+            <VBox spacing="6.0">
+                <Label fx:id="categorieLabel" text="Catégorie" styleClass="category-badge"/>
                 <Label fx:id="titreLabel" text="Titre de la démarche" styleClass="title-large" wrapText="true"/>
                 <Label fx:id="serviceLabel" text="Service compétent" styleClass="text-muted"/>
             </VBox>

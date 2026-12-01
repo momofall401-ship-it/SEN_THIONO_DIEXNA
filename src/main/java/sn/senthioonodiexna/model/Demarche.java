@@ -7,6 +7,7 @@ import java.util.List;
 public class Demarche {
     private int id;
     private String titre;
+    private String categorie = "Identité et documents personnels";
     private String description;
     private String conditions;
     private String delaiEstime;
@@ -59,6 +60,9 @@ public class Demarche {
 
     public String getTitre() { return titre; }
     public void setTitre(String titre) { this.titre = titre; }
+
+    public String getCategorie() { return categorie; }
+    public void setCategorie(String categorie) { this.categorie = categorie; }
 
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }

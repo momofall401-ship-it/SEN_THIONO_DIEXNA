@@ -19,6 +19,7 @@ import java.util.Map;
 
 public class DemarcheDetailController {
 
+    @FXML private Label categorieLabel;
     @FXML private Label titreLabel;
     @FXML private Label serviceLabel;
     @FXML private Label fraisLabel;
@@ -48,6 +49,10 @@ public class DemarcheDetailController {
     private void renderDemarche() {
         if (demarche == null) return;
 
+        if (categorieLabel != null) {
+            categorieLabel.setText(demarche.getCategorie() != null && !demarche.getCategorie().isBlank()
+                    ? demarche.getCategorie() : "Démarche administrative");
+        }
         titreLabel.setText(demarche.getTitre());
         serviceLabel.setText(demarche.getNomService() + " — " + demarche.getNomAdministration());
         fraisLabel.setText(demarche.getFraisIndicatifs() != null ? demarche.getFraisIndicatifs() : "Gratuit");

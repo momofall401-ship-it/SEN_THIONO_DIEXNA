@@ -137,6 +137,9 @@ public class CitizenHomeController implements Initializable {
         card.getStyleClass().addAll("card", "card-hover");
         card.setPrefWidth(260);
 
+        Label cat = new Label(d.getCategorie() != null ? d.getCategorie() : "Démarche");
+        cat.getStyleClass().add("category-badge");
+
         Label title = new Label(d.getTitre());
         title.setStyle("-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #0f172a;");
         title.setWrapText(true);
@@ -156,7 +159,7 @@ public class CitizenHomeController implements Initializable {
         btn.setMaxWidth(Double.MAX_VALUE);
         btn.setOnAction(e -> openDemarcheDetail(d));
 
-        card.getChildren().addAll(title, service, new Separator(), frais, delai, btn);
+        card.getChildren().addAll(cat, title, service, new Separator(), frais, delai, btn);
         return card;
     }
 

@@ -62,8 +62,16 @@ public class PdfUtil {
                 cs.endText();
                 y -= 20;
 
-                // Administration & Service
+                // Administration & Service & Catégorie
                 cs.setFont(FONT_REGULAR, 10);
+                if (demarche.getCategorie() != null && !demarche.getCategorie().isBlank()) {
+                    cs.beginText();
+                    cs.newLineAtOffset(margin, y);
+                    cs.showText("Categorie : " + sanitize(demarche.getCategorie()));
+                    cs.endText();
+                    y -= 15;
+                }
+
                 cs.beginText();
                 cs.newLineAtOffset(margin, y);
                 cs.showText("Administration : " + sanitize(demarche.getNomAdministration()) + " | Service : " + sanitize(demarche.getNomService()));

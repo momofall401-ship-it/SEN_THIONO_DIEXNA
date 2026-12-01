@@ -55,6 +55,7 @@ CREATE TABLE IF NOT EXISTS `utilisateur` (
 CREATE TABLE IF NOT EXISTS `demarche` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `titre` VARCHAR(200) NOT NULL,
+    `categorie` VARCHAR(100) NOT NULL DEFAULT 'Identité et documents personnels',
     `description` TEXT NOT NULL,
     `conditions` TEXT,
     `delai_estime` VARCHAR(100),
@@ -167,6 +168,7 @@ CREATE TABLE IF NOT EXISTS `notification` (
 -- 12. Table FAQ
 CREATE TABLE IF NOT EXISTS `faq` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `categorie` VARCHAR(100) NOT NULL DEFAULT 'Général',
     `question` TEXT NOT NULL,
     `reponse` TEXT NOT NULL,
     `publiee` TINYINT(1) NOT NULL DEFAULT 1,

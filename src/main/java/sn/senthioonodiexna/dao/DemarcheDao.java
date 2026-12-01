@@ -15,6 +15,16 @@ public interface DemarcheDao {
     List<Demarche> findPublished();
     List<Demarche> findByService(int idService);
     List<Demarche> searchPublished(String keyword, Integer idService);
+
+    default List<Demarche> searchPublished(String keyword, String categorie, Integer idService) {
+        List<Demarche> base = searchPublished(keyword, idService);
+        if (categorie == null || categorie.isBlank()) {
+            return base;
+        }
+        return base.stream()
+                .filter(d -> categorie.equalsIgnoreCase(d.getCategorie()))
+                .toList();
+    }
     boolean update(Demarche demarche);
     boolean delete(int id);
 

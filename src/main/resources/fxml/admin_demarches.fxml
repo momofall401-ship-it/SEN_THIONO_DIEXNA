@@ -21,8 +21,9 @@
 
     <!-- Filters Bar -->
     <HBox spacing="12.0" alignment="CENTER_LEFT" styleClass="card" style="-fx-padding: 12px 18px;">
-        <TextField fx:id="searchField" promptText="Recherche par titre..." HBox.hgrow="ALWAYS"/>
-        <ComboBox fx:id="statusFilterCombo" promptText="Tous les statuts de publication" prefWidth="220.0"/>
+        <TextField fx:id="searchField" promptText="Recherche par titre ou catégorie..." HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="categoryFilterCombo" promptText="Toutes les catégories" prefWidth="220.0"/>
+        <ComboBox fx:id="statusFilterCombo" promptText="Tous les statuts" prefWidth="170.0"/>
         <Button text="Filtrer" onAction="#handleFilter" styleClass="btn-secondary"/>
         <Button text="Réinitialiser" onAction="#handleReset" styleClass="btn-secondary"/>
     </HBox>
@@ -30,13 +31,14 @@
     <!-- Démarches Table -->
     <TableView fx:id="demarchesTable" VBox.vgrow="ALWAYS">
         <columns>
-            <TableColumn fx:id="colId" text="ID" prefWidth="50.0"/>
-            <TableColumn fx:id="colTitre" text="Titre de la démarche" prefWidth="240.0"/>
-            <TableColumn fx:id="colService" text="Service Compétent" prefWidth="200.0"/>
-            <TableColumn fx:id="colFrais" text="Frais" prefWidth="120.0"/>
-            <TableColumn fx:id="colDelai" text="Délai Estimé" prefWidth="130.0"/>
-            <TableColumn fx:id="colStatutPublication" text="Publication" prefWidth="120.0"/>
-            <TableColumn fx:id="colAction" text="Actions" prefWidth="200.0"/>
+            <TableColumn fx:id="colId" text="ID" prefWidth="45.0"/>
+            <TableColumn fx:id="colTitre" text="Titre de la démarche" prefWidth="210.0"/>
+            <TableColumn fx:id="colCategorie" text="Catégorie" prefWidth="185.0"/>
+            <TableColumn fx:id="colService" text="Service Compétent" prefWidth="185.0"/>
+            <TableColumn fx:id="colFrais" text="Frais" prefWidth="110.0"/>
+            <TableColumn fx:id="colDelai" text="Délai Estimé" prefWidth="115.0"/>
+            <TableColumn fx:id="colStatutPublication" text="Publication" prefWidth="105.0"/>
+            <TableColumn fx:id="colAction" text="Actions" prefWidth="190.0"/>
         </columns>
         <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
