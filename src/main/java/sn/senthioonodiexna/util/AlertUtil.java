@@ -2,15 +2,24 @@ package sn.senthioonodiexna.util;
 
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.Dialog;
 import javafx.scene.control.TextInputDialog;
+import javafx.stage.Stage;
 
 import java.util.Optional;
 
 public class AlertUtil {
 
+    private static void configureOwner(Dialog<?> dialog) {
+        Stage owner = ViewNavigator.getPrimaryStage();
+        if (owner != null && owner.getScene() != null && owner.isShowing()) {
+            dialog.initOwner(owner);
+        }
+    }
+
     public static void showInfo(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        if (ViewNavigator.getPrimaryStage() != null) alert.initOwner(ViewNavigator.getPrimaryStage());
+        configureOwner(alert);
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);
@@ -19,7 +28,7 @@ public class AlertUtil {
 
     public static void showWarning(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.WARNING);
-        if (ViewNavigator.getPrimaryStage() != null) alert.initOwner(ViewNavigator.getPrimaryStage());
+        configureOwner(alert);
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);
@@ -28,7 +37,7 @@ public class AlertUtil {
 
     public static void showError(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
-        if (ViewNavigator.getPrimaryStage() != null) alert.initOwner(ViewNavigator.getPrimaryStage());
+        configureOwner(alert);
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);
@@ -37,7 +46,7 @@ public class AlertUtil {
 
     public static boolean showConfirmation(String title, String header, String content) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        if (ViewNavigator.getPrimaryStage() != null) alert.initOwner(ViewNavigator.getPrimaryStage());
+        configureOwner(alert);
         alert.setTitle(title);
         alert.setHeaderText(header);
         alert.setContentText(content);
@@ -47,7 +56,7 @@ public class AlertUtil {
 
     public static Optional<String> showTextInputDialog(String title, String header, String content, String defaultValue) {
         TextInputDialog dialog = new TextInputDialog(defaultValue);
-        if (ViewNavigator.getPrimaryStage() != null) dialog.initOwner(ViewNavigator.getPrimaryStage());
+        configureOwner(dialog);
         dialog.setTitle(title);
         dialog.setHeaderText(header);
         dialog.setContentText(content);

@@ -117,6 +117,7 @@
                         <Button text="Admin" onAction="#fillAdmin" style="-fx-font-size: 11px; -fx-padding: 4px 8px;"/>
                     </HBox>
                 </VBox>
+                </VBox>
             </VBox>
         </ScrollPane>
     </center>
