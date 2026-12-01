@@ -7,15 +7,14 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="sn.senthioonodiexna.controller.RegisterController"
-            prefHeight="700.0" prefWidth="900.0"
             stylesheets="@../css/style.css">
 
     <!-- Left Brand Panel -->
     <left>
-        <VBox alignment="CENTER" prefWidth="380.0" spacing="20.0"
-              style="-fx-background-color: #0f172a; -fx-padding: 40px;">
-            <VBox spacing="12.0" alignment="CENTER">
-                <ImageView fitHeight="80.0" fitWidth="80.0" preserveRatio="true">
+        <VBox alignment="CENTER" prefWidth="340.0" spacing="14.0"
+              style="-fx-background-color: #0f172a; -fx-padding: 28px 24px;">
+            <VBox spacing="10.0" alignment="CENTER">
+                <ImageView fitHeight="64.0" fitWidth="64.0" preserveRatio="true">
                     <image>
                         <Image url="@../images/logo.png"/>
                     </image>
@@ -45,10 +44,10 @@
 
     <!-- Right Registration Form -->
     <center>
-        <VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: #f8fafc; -fx-padding: 40px;">
-            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;">
-                <VBox alignment="CENTER">
-                    <VBox maxWidth="420.0" spacing="18.0" styleClass="card">
+        <ScrollPane fitToWidth="true" fitToHeight="true"
+                    style="-fx-background-color: transparent; -fx-background: #f8fafc; -fx-border-color: transparent;">
+            <VBox alignment="CENTER" style="-fx-padding: 24px 30px;">
+                <VBox maxWidth="440.0" spacing="16.0" styleClass="card">
                         <VBox spacing="4.0">
                             <Label text="Inscription Citoyen" styleClass="title-large"/>
                             <Label text="Remplissez vos informations pour créer votre compte usager" styleClass="text-muted"/>
@@ -78,12 +77,42 @@
 
                             <VBox spacing="6.0">
                                 <Label text="Mot de passe * (min 6 caractères)" styleClass="text-bold"/>
-                                <PasswordField fx:id="passwordField" promptText="••••••••"/>
+                                <StackPane alignment="CENTER_RIGHT">
+                                    <PasswordField fx:id="passwordField" promptText="••••••••"
+                                                   style="-fx-padding: 8px 38px 8px 12px;"/>
+                                    <TextField fx:id="passwordVisibleField" promptText="••••••••"
+                                               visible="false" managed="false"
+                                               style="-fx-padding: 8px 38px 8px 12px;"/>
+                                    <Button fx:id="togglePasswordBtn" text="👁" onAction="#togglePasswordVisibility"
+                                            styleClass="btn-eye" focusTraversable="false">
+                                        <StackPane.margin>
+                                            <Insets right="6.0"/>
+                                        </StackPane.margin>
+                                        <tooltip>
+                                            <Tooltip text="Afficher le mot de passe"/>
+                                        </tooltip>
+                                    </Button>
+                                </StackPane>
                             </VBox>
 
                             <VBox spacing="6.0">
                                 <Label text="Confirmer le mot de passe *" styleClass="text-bold"/>
-                                <PasswordField fx:id="confirmPasswordField" promptText="••••••••"/>
+                                <StackPane alignment="CENTER_RIGHT">
+                                    <PasswordField fx:id="confirmPasswordField" promptText="••••••••"
+                                                   style="-fx-padding: 8px 38px 8px 12px;"/>
+                                    <TextField fx:id="confirmPasswordVisibleField" promptText="••••••••"
+                                               visible="false" managed="false"
+                                               style="-fx-padding: 8px 38px 8px 12px;"/>
+                                    <Button fx:id="toggleConfirmPasswordBtn" text="👁" onAction="#toggleConfirmPasswordVisibility"
+                                            styleClass="btn-eye" focusTraversable="false">
+                                        <StackPane.margin>
+                                            <Insets right="6.0"/>
+                                        </StackPane.margin>
+                                        <tooltip>
+                                            <Tooltip text="Afficher le mot de passe"/>
+                                        </tooltip>
+                                    </Button>
+                                </StackPane>
                             </VBox>
 
                             <Label fx:id="errorLabel" wrapText="true" visible="false" managed="false"
@@ -103,6 +132,5 @@
                     </VBox>
                 </VBox>
             </ScrollPane>
-        </VBox>
-    </center>
+        </center>
 </BorderPane>

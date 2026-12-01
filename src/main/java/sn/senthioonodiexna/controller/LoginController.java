@@ -1,9 +1,11 @@
 package sn.senthioonodiexna.controller;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import sn.senthioonodiexna.model.Utilisateur;
@@ -16,9 +18,43 @@ public class LoginController {
 
     @FXML private TextField emailField;
     @FXML private PasswordField passwordField;
+    @FXML private TextField passwordVisibleField;
+    @FXML private Button togglePasswordBtn;
     @FXML private Label errorLabel;
 
     private final AuthService authService = new AuthService();
+
+    @FXML
+    public void initialize() {
+        if (passwordVisibleField != null && passwordField != null) {
+            passwordVisibleField.textProperty().bindBidirectional(passwordField.textProperty());
+        }
+    }
+
+    @FXML
+    public void togglePasswordVisibility() {
+        boolean showPassword = !passwordVisibleField.isVisible();
+        passwordVisibleField.setVisible(showPassword);
+        passwordVisibleField.setManaged(showPassword);
+        passwordField.setVisible(!showPassword);
+        passwordField.setManaged(!showPassword);
+
+        if (showPassword) {
+            togglePasswordBtn.setText("🙈");
+            togglePasswordBtn.setTooltip(new Tooltip("Masquer le mot de passe"));
+            passwordVisibleField.requestFocus();
+            if (passwordVisibleField.getText() != null) {
+                passwordVisibleField.positionCaret(passwordVisibleField.getText().length());
+            }
+        } else {
+            togglePasswordBtn.setText("👁");
+            togglePasswordBtn.setTooltip(new Tooltip("Afficher le mot de passe"));
+            passwordField.requestFocus();
+            if (passwordField.getText() != null) {
+                passwordField.positionCaret(passwordField.getText().length());
+            }
+        }
+    }
 
     @FXML
     public void handleLogin() {

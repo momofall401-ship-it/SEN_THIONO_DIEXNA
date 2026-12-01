@@ -1,8 +1,10 @@
 package sn.senthioonodiexna.util;
 
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,12 +36,38 @@ public class ViewNavigator {
         return mainLayoutController;
     }
 
-    // Basculer l'ensemble de la scène (ex: Login, Register, MainLayout)
-    public static void switchScene(String fxmlPath, String title, int width, int height) {
+    // Basculer l'ensemble de la scène avec cadrage intelligent selon le viewport de l'écran
+    public static void switchScene(String fxmlPath, String title, int preferredWidth, int preferredHeight) {
         try {
             FXMLLoader loader = new FXMLLoader(ViewNavigator.class.getResource(fxmlPath));
             Parent root = loader.load();
-            Scene scene = new Scene(root, width, height);
+
+            Rectangle2D visualBounds = Screen.getPrimary().getVisualBounds();
+            double screenW = visualBounds.getWidth();
+            double screenH = visualBounds.getHeight();
+
+            boolean isMainLayout = fxmlPath.contains("main_layout");
+            boolean wasMaximized = primaryStage != null && primaryStage.isMaximized();
+
+            double targetWidth;
+            double targetHeight;
+
+            if (isMainLayout) {
+                // Maximiser directement sur les écrans de hauteur <= 800px (ex: 1280x720, 1366x768)
+                if (screenH <= 800 || screenW <= 1366 || wasMaximized) {
+                    targetWidth = screenW;
+                    targetHeight = screenH;
+                } else {
+                    targetWidth = Math.min(preferredWidth, screenW * 0.95);
+                    targetHeight = Math.min(preferredHeight, screenH * 0.92);
+                }
+            } else {
+                // Écrans de connexion / inscription : ne jamais déborder du viewport utile
+                targetWidth = Math.min(preferredWidth, Math.min(920, screenW * 0.92));
+                targetHeight = Math.min(preferredHeight, Math.min(640, screenH * 0.90));
+            }
+
+            Scene scene = new Scene(root, targetWidth, targetHeight);
 
             // Charger CSS
             String css = ViewNavigator.class.getResource("/css/style.css") != null
@@ -48,10 +76,25 @@ public class ViewNavigator {
                 scene.getStylesheets().add(css);
             }
 
-            primaryStage.setTitle(title);
-            primaryStage.setScene(scene);
-            primaryStage.centerOnScreen();
-            primaryStage.show();
+            if (primaryStage != null) {
+                primaryStage.setTitle(title);
+                primaryStage.setScene(scene);
+
+                if (isMainLayout && (wasMaximized || screenH <= 800 || screenW <= 1366)) {
+                    primaryStage.setMaximized(true);
+                } else {
+                    primaryStage.setMaximized(false);
+                    primaryStage.setWidth(targetWidth);
+                    primaryStage.setHeight(targetHeight);
+                    // Centrage parfait dans la zone utile de l'écran (hors barre des tâches Windows)
+                    double x = visualBounds.getMinX() + Math.max(0, (screenW - targetWidth) / 2.0);
+                    double y = visualBounds.getMinY() + Math.max(0, (screenH - targetHeight) / 2.0);
+                    primaryStage.setX(x);
+                    primaryStage.setY(y);
+                }
+
+                primaryStage.show();
+            }
 
             Object controller = loader.getController();
             if (controller instanceof MainLayoutController mlc) {

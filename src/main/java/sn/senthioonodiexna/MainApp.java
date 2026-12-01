@@ -26,8 +26,11 @@ public class MainApp extends Application {
     @Override
     public void start(Stage primaryStage) {
         ViewNavigator.setPrimaryStage(primaryStage);
-        primaryStage.setMinWidth(900);
-        primaryStage.setMinHeight(650);
+
+        // Adaptation dynamique des dimensions minimales au viewport de l'écran
+        javafx.geometry.Rectangle2D visualBounds = javafx.stage.Screen.getPrimary().getVisualBounds();
+        primaryStage.setMinWidth(Math.min(780, visualBounds.getWidth() * 0.70));
+        primaryStage.setMinHeight(Math.min(520, visualBounds.getHeight() * 0.75));
 
         try {
             var iconStream = MainApp.class.getResourceAsStream("/images/logo.png");
