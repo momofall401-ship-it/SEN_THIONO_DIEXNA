@@ -141,7 +141,8 @@ public class CitizenHomeController implements Initializable {
         cat.getStyleClass().add("category-badge");
 
         Label title = new Label(d.getTitre());
-        title.setStyle("-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #0f172a;");
+        title.getStyleClass().add("text-heading");
+        title.setStyle("-fx-font-weight: bold; -fx-font-size: 14px;");
         title.setWrapText(true);
 
         Label service = new Label(d.getNomService());
@@ -149,10 +150,12 @@ public class CitizenHomeController implements Initializable {
         service.setWrapText(true);
 
         Label frais = new Label("Frais : " + (d.getFraisIndicatifs() != null ? d.getFraisIndicatifs() : "Gratuit"));
-        frais.setStyle("-fx-font-size: 11px; -fx-text-fill: #0f5132; -fx-font-weight: bold;");
+        frais.getStyleClass().add("text-primary-accent");
+        frais.setStyle("-fx-font-size: 11px; -fx-font-weight: bold;");
 
         Label delai = new Label("Délai : " + (d.getDelaiEstime() != null ? d.getDelaiEstime() : "-"));
-        delai.setStyle("-fx-font-size: 11px; -fx-text-fill: #64748b;");
+        delai.getStyleClass().add("text-muted");
+        delai.setStyle("-fx-font-size: 11px;");
 
         Button btn = new Button("Consulter & Préparer");
         btn.getStyleClass().add("btn-primary");

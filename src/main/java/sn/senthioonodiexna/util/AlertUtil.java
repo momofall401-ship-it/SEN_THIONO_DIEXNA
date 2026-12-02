@@ -10,11 +10,17 @@ import java.util.Optional;
 
 public class AlertUtil {
 
-    private static void configureOwner(Dialog<?> dialog) {
+    public static void prepareDialog(Dialog<?> dialog) {
+        if (dialog == null) return;
         Stage owner = ViewNavigator.getPrimaryStage();
         if (owner != null && owner.getScene() != null && owner.isShowing()) {
             dialog.initOwner(owner);
         }
+        ThemeManager.applyTheme(dialog.getDialogPane());
+    }
+
+    private static void configureOwner(Dialog<?> dialog) {
+        prepareDialog(dialog);
     }
 
     public static void showInfo(String title, String message) {

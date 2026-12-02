@@ -7,33 +7,40 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="sn.senthioonodiexna.controller.RegisterController"
-            stylesheets="@../css/style.css">
+            styleClass="surface-bg"
+            stylesheets="@../css/global.css">
 
     <!-- Left Brand Panel -->
     <left>
-        <VBox alignment="CENTER" prefWidth="340.0" spacing="14.0"
-              style="-fx-background-color: #0f172a; -fx-padding: 28px 24px;">
+        <VBox alignment="CENTER" prefWidth="330.0" spacing="16.0" styleClass="auth-brand-panel"
+              style="-fx-padding: 28px 24px;">
+            <HBox alignment="CENTER_LEFT">
+                <Button text="← Accueil" onAction="#handleGoToHome"
+                        styleClass="btn-outline" style="-fx-text-fill: #d4af37; -fx-border-color: #d4af37; -fx-font-size: 11px; -fx-padding: 5px 10px;"/>
+            </HBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
             <VBox spacing="10.0" alignment="CENTER">
-                <ImageView fitHeight="64.0" fitWidth="64.0" preserveRatio="true">
+                <ImageView fitHeight="70.0" fitWidth="70.0" preserveRatio="true">
                     <image>
                         <Image url="@../images/logo.png"/>
                     </image>
                 </ImageView>
                 <Label text="SEN THIOONO DIEXNA" textAlignment="CENTER"
-                       style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
-                <Label text="Rejoignez la plateforme des démarches citoyennes"
+                       style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+                <Label text="Création de compte sécurisée par profil"
                        textAlignment="CENTER" wrapText="true"
-                       style="-fx-font-size: 13px; -fx-text-fill: #d4af37; -fx-font-weight: 600;"/>
+                       style="-fx-font-size: 12px; -fx-text-fill: #d4af37; -fx-font-weight: 600;"/>
             </VBox>
 
             <Separator style="-fx-opacity: 0.2;"/>
 
-            <VBox spacing="12.0">
-                <Label text="Pourquoi s'inscrire ?" style="-fx-font-weight: bold; -fx-text-fill: white; -fx-font-size: 14px;"/>
-                <Label text="• Enregistrez vos dossiers administratifs" style="-fx-text-fill: #94a3b8;"/>
-                <Label text="• Suivez en direct les étapes et vérifications" style="-fx-text-fill: #94a3b8;"/>
-                <Label text="• Recevez des notifications immédiates en cas de complément" style="-fx-text-fill: #94a3b8;"/>
-                <Label text="• Téléchargez des fiches récapitulatives prêtes pour les guichets" style="-fx-text-fill: #94a3b8;"/>
+            <VBox spacing="10.0">
+                <Label text="Règles de sécurité :" style="-fx-font-weight: bold; -fx-text-fill: white; -fx-font-size: 13px;"/>
+                <Label text="• Citoyens : inscription libre avec adresse e-mail unique" style="-fx-text-fill: #cbd5e1; -fx-font-size: 12px;" wrapText="true"/>
+                <Label text="• Agent DAF &amp; Admin/Responsable : numéro d'identification unique obligatoire" style="-fx-text-fill: #cbd5e1; -fx-font-size: 12px;" wrapText="true"/>
+                <Label text="• Un citoyen sans habilitation ne peut pas obtenir d'accès agent ou responsable" style="-fx-text-fill: #cbd5e1; -fx-font-size: 12px;" wrapText="true"/>
             </VBox>
 
             <Region VBox.vgrow="ALWAYS"/>
@@ -44,38 +51,65 @@
 
     <!-- Right Registration Form -->
     <center>
-        <ScrollPane fitToWidth="true" fitToHeight="true"
-                    style="-fx-background-color: transparent; -fx-background: #f8fafc; -fx-border-color: transparent;">
-            <VBox alignment="CENTER" style="-fx-padding: 24px 30px;">
-                <VBox maxWidth="440.0" spacing="16.0" styleClass="card">
+        <VBox styleClass="surface-bg">
+            <HBox alignment="CENTER_RIGHT" spacing="10.0" style="-fx-padding: 12px 24px 0 24px;">
+                <Button fx:id="themeToggleBtn" text="🌙 Mode Nuit" onAction="#handleToggleTheme" styleClass="btn-theme-toggle"/>
+            </HBox>
+
+            <ScrollPane fitToWidth="true" fitToHeight="true" VBox.vgrow="ALWAYS" styleClass="scroll-pane-clean">
+                <VBox alignment="CENTER" style="-fx-padding: 10px 28px 24px 28px;">
+                    <VBox maxWidth="470.0" spacing="14.0" styleClass="card">
                         <VBox spacing="4.0">
-                            <Label text="Inscription Citoyen" styleClass="title-large"/>
-                            <Label text="Remplissez vos informations pour créer votre compte usager" styleClass="text-muted"/>
+                            <Label fx:id="formTitleLabel" text="Création de compte Citoyen" styleClass="title-large"/>
+                            <Label fx:id="formSubtitleLabel" text="Remplissez vos informations pour créer votre compte usager" styleClass="text-muted" wrapText="true"/>
                         </VBox>
 
-                        <VBox spacing="12.0">
+                        <!-- Choix du type de compte -->
+                        <VBox spacing="6.0">
+                            <Label text="Type de compte à créer" styleClass="text-bold"/>
+                            <HBox spacing="8.0">
+                                <Button fx:id="btnProfileCitoyen" text="👤 Citoyen" onAction="#selectCitoyenProfile"
+                                        HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="profile-card, profile-card-active"/>
+                                <Button fx:id="btnProfileAgent" text="🪪 Agent DAF" onAction="#selectAgentProfile"
+                                        HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="profile-card"/>
+                                <Button fx:id="btnProfileAdmin" text="🛡️ Admin &amp; Resp." onAction="#selectAdminProfile"
+                                        HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="profile-card"/>
+                            </HBox>
+                        </VBox>
+
+                        <VBox spacing="10.0">
+                            <!-- Numéro d'identification unique (affiché pour Agent DAF et Admin & Responsable) -->
+                            <VBox fx:id="numeroIdBox" spacing="5.0" styleClass="card-highlight"
+                                  style="-fx-padding: 10px 12px; -fx-background-radius: 8px; -fx-border-radius: 8px; -fx-border-width: 1px;"
+                                  visible="false" managed="false">
+                                <Label text="Numéro d'identification unique * (Habilitation)" styleClass="text-bold, text-primary-accent"/>
+                                <TextField fx:id="numeroIdField" promptText="Ex: DAF-2026-002"/>
+                                <Label fx:id="numeroIdHintLabel" wrapText="true" styleClass="text-muted" style="-fx-font-size: 11px;"
+                                       text="Ce numéro unique délivré par l'administration est indispensable pour valider ce compte professionnel."/>
+                            </VBox>
+
                             <HBox spacing="12.0">
-                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                <VBox spacing="5.0" HBox.hgrow="ALWAYS">
                                     <Label text="Prénom *" styleClass="text-bold"/>
                                     <TextField fx:id="prenomField" promptText="Ex: Moussa"/>
                                 </VBox>
-                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                <VBox spacing="5.0" HBox.hgrow="ALWAYS">
                                     <Label text="Nom *" styleClass="text-bold"/>
                                     <TextField fx:id="nomField" promptText="Ex: Diop"/>
                                 </VBox>
                             </HBox>
 
-                            <VBox spacing="6.0">
+                            <VBox spacing="5.0">
                                 <Label text="Adresse E-mail *" styleClass="text-bold"/>
                                 <TextField fx:id="emailField" promptText="moussa.diop@exemple.sn"/>
                             </VBox>
 
-                            <VBox spacing="6.0">
+                            <VBox spacing="5.0">
                                 <Label text="Téléphone (Sénégal)" styleClass="text-bold"/>
                                 <TextField fx:id="telephoneField" promptText="+221 77 123 45 67"/>
                             </VBox>
 
-                            <VBox spacing="6.0">
+                            <VBox spacing="5.0">
                                 <Label text="Mot de passe * (min 6 caractères)" styleClass="text-bold"/>
                                 <StackPane alignment="CENTER_RIGHT">
                                     <PasswordField fx:id="passwordField" promptText="••••••••"
@@ -95,7 +129,7 @@
                                 </StackPane>
                             </VBox>
 
-                            <VBox spacing="6.0">
+                            <VBox spacing="5.0">
                                 <Label text="Confirmer le mot de passe *" styleClass="text-bold"/>
                                 <StackPane alignment="CENTER_RIGHT">
                                     <PasswordField fx:id="confirmPasswordField" promptText="••••••••"
@@ -116,10 +150,11 @@
                             </VBox>
 
                             <Label fx:id="errorLabel" wrapText="true" visible="false" managed="false"
-                                   style="-fx-text-fill: #dc3545; -fx-font-size: 12px;"/>
+                                   style="-fx-text-fill: #dc2626; -fx-font-size: 12px; -fx-font-weight: bold;"/>
 
                             <Button fx:id="registerButton" text="Créer mon compte citoyen" onAction="#handleRegister"
-                                    maxWidth="Infinity" styleClass="btn-primary" defaultButton="true"/>
+                                    maxWidth="Infinity" styleClass="btn-primary" defaultButton="true"
+                                    style="-fx-padding: 10px 16px;"/>
                         </VBox>
 
                         <Separator/>
@@ -127,10 +162,11 @@
                         <HBox alignment="CENTER" spacing="6.0">
                             <Label text="Vous possédez déjà un compte ?" styleClass="text-muted"/>
                             <Hyperlink text="Se connecter" onAction="#handleGoToLogin"
-                                       style="-fx-text-fill: #0f5132; -fx-font-weight: bold;"/>
+                                       style="-fx-font-weight: bold;"/>
                         </HBox>
                     </VBox>
                 </VBox>
             </ScrollPane>
-        </center>
+        </VBox>
+    </center>
 </BorderPane>

@@ -62,7 +62,8 @@ public class NotificationsController implements Initializable {
         card.getStyleClass().add("card");
 
         if (!n.isEstLue()) {
-            card.setStyle("-fx-background-color: #f0fdf4; -fx-border-color: #86efac; -fx-border-width: 1.5px;");
+            card.getStyleClass().add("card-highlight");
+            card.setStyle("-fx-border-width: 1.5px;");
         }
 
         HBox top = new HBox(10);
@@ -70,7 +71,8 @@ public class NotificationsController implements Initializable {
 
         Label icon = new Label(n.isEstLue() ? "📨" : "🔔");
         Label title = new Label(n.getTitre());
-        title.setStyle("-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #0f172a;");
+        title.getStyleClass().add("text-heading");
+        title.setStyle("-fx-font-weight: bold; -fx-font-size: 13px;");
         HBox.setHgrow(title, Priority.ALWAYS);
 
         Label date = new Label(DateUtil.formatDateTime(n.getDateCreation()));
@@ -80,7 +82,8 @@ public class NotificationsController implements Initializable {
 
         Label msg = new Label(n.getMessage());
         msg.setWrapText(true);
-        msg.setStyle("-fx-font-size: 12px; -fx-text-fill: #334155; -fx-padding: 0 0 0 24px;");
+        msg.getStyleClass().add("body-text");
+        msg.setStyle("-fx-font-size: 12px; -fx-padding: 0 0 0 24px;");
 
         HBox bottom = new HBox(10);
         bottom.setAlignment(Pos.CENTER_RIGHT);

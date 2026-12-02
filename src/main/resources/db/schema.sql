@@ -46,6 +46,7 @@ CREATE TABLE IF NOT EXISTS `utilisateur` (
     `role` ENUM('CITOYEN', 'AGENT', 'RESPONSABLE', 'ADMIN') NOT NULL DEFAULT 'CITOYEN',
     `statut_compte` ENUM('ACTIF', 'DESACTIVE') NOT NULL DEFAULT 'ACTIF',
     `id_service` INT NULL,
+    `numero_identification` VARCHAR(50) NULL UNIQUE,
     `date_creation` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT `fk_user_service` FOREIGN KEY (`id_service`)
         REFERENCES `service_administratif` (`id`) ON DELETE SET NULL
@@ -177,4 +178,48 @@ CREATE TABLE IF NOT EXISTS `faq` (
     `date_creation` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT `fk_faq_service` FOREIGN KEY (`id_service`)
         REFERENCES `service_administratif` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 13. Table SESSION_ACTIVE (Verrouillage concurrent et heartbeat)
+CREATE TABLE IF NOT EXISTS `session_active` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `token_session` VARCHAR(64) NOT NULL UNIQUE,
+    `id_utilisateur` INT NOT NULL,
+    `profil_connexion` VARCHAR(30) NOT NULL,
+    `machine_info` VARCHAR(150) NULL,
+    `date_connexion` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `derniere_activite` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `expire_le` TIMESTAMP NOT NULL,
+    `est_active` TINYINT(1) NOT NULL DEFAULT 1,
+    CONSTRAINT `fk_session_user` FOREIGN KEY (`id_utilisateur`)
+        REFERENCES `utilisateur` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 14. Table JOURNAL_CONNEXION (Audit des connexions et déconnexions)
+CREATE TABLE IF NOT EXISTS `journal_connexion` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `id_utilisateur` INT NULL,
+    `email_tente` VARCHAR(150) NOT NULL,
+    `profil_tente` VARCHAR(30) NULL,
+    `action` ENUM('CONNEXION_REUSSIE', 'CONNEXION_REFUSEE', 'DECONNEXION', 'SESSION_EXPIREE') NOT NULL,
+    `details` VARCHAR(255) NULL,
+    `machine_info` VARCHAR(150) NULL,
+    `date_evenement` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT `fk_journal_user` FOREIGN KEY (`id_utilisateur`)
+        REFERENCES `utilisateur` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 15. Table HABILITATION_AGENT (Numéros d'identification uniques autorisés)
+CREATE TABLE IF NOT EXISTS `habilitation_agent` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `numero_identification` VARCHAR(50) NOT NULL UNIQUE,
+    `role_attribue` ENUM('AGENT', 'RESPONSABLE', 'ADMIN') NOT NULL,
+    `id_service` INT NULL,
+    `est_utilise` TINYINT(1) NOT NULL DEFAULT 0,
+    `id_utilisateur` INT NULL,
+    `date_creation` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT `fk_hab_service` FOREIGN KEY (`id_service`)
+        REFERENCES `service_administratif` (`id`) ON DELETE SET NULL,
+    CONSTRAINT `fk_hab_user` FOREIGN KEY (`id_utilisateur`)
+        REFERENCES `utilisateur` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -92,6 +92,19 @@ class DossierServiceTest {
         });
     }
 
+    @Test
+    @DisplayName("RG03: Un citoyen ne peut jamais consulter le dossier privé d'un autre citoyen")
+    void testCitizenDataIsolation() {
+        // Le dossier 1 appartient au citoyen id=10
+        assertDoesNotThrow(() -> dossierService.getAuthorizedDossierForCitizen(1, 10));
+
+        // Le citoyen id=99 tente d'accéder au dossier du citoyen id=10 -> bloqué
+        SecurityException ex = assertThrows(SecurityException.class, () -> {
+            dossierService.getAuthorizedDossierForCitizen(1, 99);
+        });
+        assertTrue(ex.getMessage().contains("RG03"));
+    }
+
     // Mocks DAO isolés
     static class MockDossierDao implements DossierDao {
         List<Dossier> dossiers = new ArrayList<>();

@@ -12,6 +12,7 @@ import javafx.scene.layout.HBox;
 import sn.senthioonodiexna.config.AppSession;
 import sn.senthioonodiexna.dao.ServiceDao;
 import sn.senthioonodiexna.dao.impl.ServiceDaoImpl;
+import sn.senthioonodiexna.model.HabilitationAgent;
 import sn.senthioonodiexna.model.Role;
 import sn.senthioonodiexna.model.ServiceAdministratif;
 import sn.senthioonodiexna.model.StatutCompte;
@@ -24,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
+import javafx.scene.layout.VBox;
 
 public class AdminUsersController implements Initializable {
 
@@ -34,6 +36,7 @@ public class AdminUsersController implements Initializable {
     @FXML private TableColumn<Utilisateur, Number> colId;
     @FXML private TableColumn<Utilisateur, String> colNomComplet;
     @FXML private TableColumn<Utilisateur, String> colEmail;
+    @FXML private TableColumn<Utilisateur, String> colNumeroId;
     @FXML private TableColumn<Utilisateur, String> colTelephone;
     @FXML private TableColumn<Utilisateur, String> colRole;
     @FXML private TableColumn<Utilisateur, String> colService;
@@ -57,6 +60,9 @@ public class AdminUsersController implements Initializable {
         colId.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().getId()));
         colNomComplet.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNomComplet()));
         colEmail.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEmail()));
+        colNumeroId.setCellValueFactory(c -> new SimpleStringProperty(
+                c.getValue().getNumeroIdentification() != null ? c.getValue().getNumeroIdentification() : "-"
+        ));
         colTelephone.setCellValueFactory(c -> new SimpleStringProperty(
                 c.getValue().getTelephone() != null ? c.getValue().getTelephone() : "-"
         ));
@@ -152,7 +158,8 @@ public class AdminUsersController implements Initializable {
             boolean matchQuery = query.isEmpty() ||
                     u.getNom().toLowerCase().contains(query) ||
                     u.getPrenom().toLowerCase().contains(query) ||
-                    u.getEmail().toLowerCase().contains(query);
+                    u.getEmail().toLowerCase().contains(query) ||
+                    (u.getNumeroIdentification() != null && u.getNumeroIdentification().toLowerCase().contains(query));
 
             boolean matchRole = (selectedRole == null) || (u.getRole() == selectedRole);
 
@@ -185,6 +192,7 @@ public class AdminUsersController implements Initializable {
 
     private void showRoleServiceDialog(Utilisateur u) {
         Dialog<ButtonType> dialog = new Dialog<>();
+        AlertUtil.prepareDialog(dialog);
         dialog.setTitle("Modification Rôle & Service — " + u.getNomComplet());
         dialog.setHeaderText("Modifier les attributions d'accès de l'utilisateur (RBAC)");
 
@@ -233,5 +241,62 @@ public class AdminUsersController implements Initializable {
             AlertUtil.showInfo("Rôle mis à jour", "Les attributions de " + u.getNomComplet() + " ont été mises à jour.");
             loadUsers();
         }
+    }
+
+    @FXML
+    public void handleManageHabilitations() {
+        Dialog<ButtonType> dialog = new Dialog<>();
+        AlertUtil.prepareDialog(dialog);
+        dialog.setTitle("Habilitations — Numéros d'identification uniques");
+        dialog.setHeaderText("Émettez un numéro unique pour autoriser la création d'un compte Agent DAF ou Admin & Responsable");
+
+        ButtonType closeType = new ButtonType("Fermer", ButtonBar.ButtonData.CANCEL_CLOSE);
+        dialog.getDialogPane().getButtonTypes().add(closeType);
+
+        VBox content = new VBox(14);
+        content.setStyle("-fx-padding: 16px; -fx-min-width: 560px;");
+
+        HBox generatorBox = new HBox(10);
+        generatorBox.setAlignment(Pos.CENTER_LEFT);
+
+        ComboBox<Role> roleBox = new ComboBox<>(FXCollections.observableArrayList(Role.AGENT, Role.RESPONSABLE, Role.ADMIN));
+        roleBox.setValue(Role.AGENT);
+
+        List<ServiceAdministratif> services = serviceDao.findAll();
+        ComboBox<ServiceAdministratif> serviceBox = new ComboBox<>(FXCollections.observableArrayList(services));
+        if (!services.isEmpty()) {
+            services.stream().filter(s -> s.getId() == 3).findFirst().ifPresentOrElse(
+                    serviceBox::setValue, () -> serviceBox.setValue(services.get(0))
+            );
+        }
+
+        ListView<String> listView = new ListView<>();
+        listView.setPrefHeight(220);
+
+        Runnable refreshList = () -> {
+            List<String> lines = new ArrayList<>();
+            for (HabilitationAgent h : authService.getAllHabilitations()) {
+                String etat = h.isEstUtilise() ? "UTILISÉ" : "DISPONIBLE";
+                String svc = h.getNomService() != null ? h.getNomService() : "Global";
+                lines.add(h.getNumeroIdentification() + "  |  " + h.getRoleAttribue().getLibelle() + "  |  " + svc + "  [" + etat + "]");
+            }
+            listView.setItems(FXCollections.observableArrayList(lines));
+        };
+        refreshList.run();
+
+        Button btnGen = new Button("+ Générer un numéro");
+        btnGen.getStyleClass().add("btn-primary");
+        btnGen.setOnAction(e -> {
+            Role r = roleBox.getValue();
+            Integer svcId = (r == Role.ADMIN || serviceBox.getValue() == null) ? null : serviceBox.getValue().getId();
+            HabilitationAgent created = authService.generateHabilitation(r, svcId);
+            refreshList.run();
+            AlertUtil.showInfo("Numéro généré", "Nouveau numéro d'identification unique créé : " + created.getNumeroIdentification());
+        });
+
+        generatorBox.getChildren().addAll(new Label("Rôle :"), roleBox, new Label("Service :"), serviceBox, btnGen);
+        content.getChildren().addAll(generatorBox, new Label("Liste des numéros d'identification :"), listView);
+        dialog.getDialogPane().setContent(content);
+        dialog.showAndWait();
     }
 }

@@ -6,8 +6,7 @@
 
 <ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="sn.senthioonodiexna.controller.FaqController"
-            fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;"
-            stylesheets="@../css/style.css">
+            fitToWidth="true" styleClass="scroll-pane-clean">
 
     <VBox spacing="20.0" style="-fx-padding: 24px;">
         <!-- Header -->
@@ -16,7 +15,7 @@
                 <Label text="Foire Aux Questions (FAQ)" styleClass="title-large"/>
                 <Label text="Réponses officielles classées selon les 5 catégories de démarches administratives" styleClass="text-muted" wrapText="true"/>
             </VBox>
-            <Label fx:id="resultCountLabel" text="" style="-fx-font-weight: bold; -fx-text-fill: #0f5132; -fx-font-size: 13px;"/>
+            <Label fx:id="resultCountLabel" text="" styleClass="text-primary-accent" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
             <Button fx:id="btnAddFaq" text="+ Ajouter une Question" onAction="#handleNewFaq"
                     styleClass="btn-primary" visible="false" managed="false"/>
         </HBox>

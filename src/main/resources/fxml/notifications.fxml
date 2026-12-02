@@ -6,8 +6,7 @@
 
 <ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="sn.senthioonodiexna.controller.NotificationsController"
-            fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;"
-            stylesheets="@../css/style.css">
+            fitToWidth="true" styleClass="scroll-pane-clean">
 
     <VBox spacing="20.0" style="-fx-padding: 24px;">
         <!-- Header -->

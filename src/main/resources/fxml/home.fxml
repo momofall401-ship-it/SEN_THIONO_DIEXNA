@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sn.senthioonodiexna.controller.HomeController"
+            fitToWidth="true" styleClass="scroll-pane-clean">
+
+    <VBox spacing="28.0" styleClass="surface-bg">
+
+        <VBox spacing="28.0" style="-fx-padding: 28px 36px;">
+
+            <!-- 1. Grande section de bienvenue -->
+            <VBox spacing="18.0" styleClass="hero-banner">
+                <HBox alignment="CENTER_LEFT" spacing="24.0">
+                    <VBox spacing="14.0" HBox.hgrow="ALWAYS">
+                        <Label text="Bienvenue sur SEN THIOONO DIEXNA" styleClass="hero-title" wrapText="true"/>
+                        <Label text="SEN THIOONO DIEXNA est une plateforme numérique conçue pour faciliter l'accès aux démarches administratives au Sénégal. Elle accompagne les citoyens dans leurs formalités, leur permet de consulter les documents nécessaires, de suivre leurs dossiers et de mieux comprendre les procédures à effectuer."
+                               styleClass="hero-subtitle" wrapText="true"/>
+                        <Label text="La plateforme vise à simplifier les démarches administratives, à améliorer l'accès à l'information et à faciliter les échanges entre les citoyens et les services administratifs."
+                               styleClass="hero-subtitle" wrapText="true"/>
+                    </VBox>
+                    <ImageView fitHeight="104.0" fitWidth="104.0" preserveRatio="true">
+                        <image>
+                            <Image url="@../images/logo.png"/>
+                        </image>
+                    </ImageView>
+                </HBox>
+
+                <!-- Boutons d'action -->
+                <FlowPane hgap="12.0" vgap="10.0" style="-fx-padding: 6px 0 0 0;">
+                    <Button text="🔍 Découvrir les démarches" onAction="#handleDiscoverDemarches"
+                            styleClass="btn-accent" style="-fx-padding: 10px 20px; -fx-font-size: 13px;"/>
+                    <Button text="📋 Consulter le catalogue" onAction="#handleOpenCatalogue"
+                            styleClass="btn-secondary" style="-fx-padding: 10px 20px; -fx-font-size: 13px;"/>
+                    <Button text="🔐 Se connecter" onAction="#handleOpenLogin"
+                            styleClass="btn-secondary" style="-fx-padding: 10px 20px; -fx-font-size: 13px;"/>
+                    <Button text="👤 Créer un compte citoyen" onAction="#handleOpenRegister"
+                            styleClass="btn-secondary" style="-fx-padding: 10px 20px; -fx-font-size: 13px;"/>
+                </FlowPane>
+            </VBox>
+
+            <!-- 2. Objectifs de la plateforme -->
+            <VBox spacing="14.0">
+                <VBox spacing="4.0">
+                    <Label text="Objectifs de la plateforme" styleClass="title-large"/>
+                    <Label text="Une approche structurée au service de l'accompagnement administratif des citoyens" styleClass="text-muted"/>
+                </VBox>
+
+                <FlowPane fx:id="objectivesPane" hgap="16.0" vgap="16.0">
+                    <VBox spacing="8.0" prefWidth="280.0" styleClass="card, card-hover">
+                        <Label text="1. Simplifier les démarches administratives" styleClass="title-medium" wrapText="true"/>
+                        <Label text="Permettre aux citoyens de comprendre facilement les procédures à effectuer avant de se déplacer."
+                               styleClass="body-text" wrapText="true"/>
+                    </VBox>
+
+                    <VBox spacing="8.0" prefWidth="280.0" styleClass="card, card-hover">
+                        <Label text="2. Centraliser les informations" styleClass="title-medium" wrapText="true"/>
+                        <Label text="Retrouver les démarches, les conditions, les pièces à fournir et les étapes dans un seul espace."
+                               styleClass="body-text" wrapText="true"/>
+                    </VBox>
+
+                    <VBox spacing="8.0" prefWidth="280.0" styleClass="card, card-hover">
+                        <Label text="3. Accompagner les citoyens" styleClass="title-medium" wrapText="true"/>
+                        <Label text="Proposer des fiches détaillées, des listes de contrôle interactives et des récapitulatifs PDF."
+                               styleClass="body-text" wrapText="true"/>
+                    </VBox>
+
+                    <VBox spacing="8.0" prefWidth="280.0" styleClass="card, card-hover">
+                        <Label text="4. Faciliter le suivi des dossiers" styleClass="title-medium" wrapText="true"/>
+                        <Label text="Consulter l'évolution des demandes administratives grâce à un numéro de suivi unique."
+                               styleClass="body-text" wrapText="true"/>
+                    </VBox>
+
+                    <VBox spacing="8.0" prefWidth="280.0" styleClass="card, card-hover">
+                        <Label text="5. Améliorer la communication" styleClass="title-medium" wrapText="true"/>
+                        <Label text="Faciliter les échanges entre les citoyens et les services administratifs via des notifications internes."
+                               styleClass="body-text" wrapText="true"/>
+                    </VBox>
+                </FlowPane>
+            </VBox>
+
+            <!-- 3. Fonctionnalités principales -->
+            <VBox spacing="14.0">
+                <VBox spacing="4.0">
+                    <Label text="Fonctionnalités principales" styleClass="title-large"/>
+                    <Label text="Des outils dédiés aux citoyens, aux agents administratifs et aux responsables" styleClass="text-muted"/>
+                </VBox>
+
+                <FlowPane fx:id="featuresPane" hgap="16.0" vgap="16.0">
+                    <VBox spacing="6.0" prefWidth="260.0" styleClass="card-compact, card-hover">
+                        <Label text="📋 Catalogue des démarches" styleClass="text-bold" wrapText="true"/>
+                        <Label text="22 démarches officielles classées en 5 catégories avec recherche et filtres par service."
+                               styleClass="text-muted" wrapText="true"/>
+                    </VBox>
+
+                    <VBox spacing="6.0" prefWidth="260.0" styleClass="card-compact, card-hover">
+                        <Label text="📄 Fiches détaillées des procédures" styleClass="text-bold" wrapText="true"/>
+                        <Label text="Conditions d'éligibilité, étapes ordonnées, frais indicatifs, délais et contacts utiles."
+                               styleClass="text-muted" wrapText="true"/>
+                    </VBox>
+
+                    <VBox spacing="6.0" prefWidth="260.0" styleClass="card-compact, card-hover">
+                        <Label text="📑 Liste des pièces à fournir" styleClass="text-bold" wrapText="true"/>
+                        <Label text="Distinction claire entre pièces obligatoires et facultatives avec consignes associées."
+                               styleClass="text-muted" wrapText="true"/>
+                    </VBox>
+
+                    <VBox spacing="6.0" prefWidth="260.0" styleClass="card-compact, card-hover">
+                        <Label text="✅ Checklist de préparation" styleClass="text-bold" wrapText="true"/>
+                        <Label text="Cochez les pièces déjà préparées et exportez votre récapitulatif en format PDF."
+                               styleClass="text-muted" wrapText="true"/>
+                    </VBox>
+
+                    <VBox spacing="6.0" prefWidth="260.0" styleClass="card-compact, card-hover">
+                        <Label text="📁 Gestion et suivi des dossiers" styleClass="text-bold" wrapText="true"/>
+                        <Label text="Enregistrement des demandes, historique détaillé des statuts et récépissé officiel."
+                               styleClass="text-muted" wrapText="true"/>
+                    </VBox>
+
+                    <VBox spacing="6.0" prefWidth="260.0" styleClass="card-compact, card-hover">
+                        <Label text="🔔 Notifications internes" styleClass="text-bold" wrapText="true"/>
+                        <Label text="Alertes automatiques lors de la vérification, d'une demande de complément ou d'une décision."
+                               styleClass="text-muted" wrapText="true"/>
+                    </VBox>
+
+                    <VBox spacing="6.0" prefWidth="260.0" styleClass="card-compact, card-hover">
+                        <Label text="❓ Foire aux questions (FAQ)" styleClass="text-bold" wrapText="true"/>
+                        <Label text="Réponses aux questions courantes organisées selon les catégories du catalogue."
+                               styleClass="text-muted" wrapText="true"/>
+                    </VBox>
+
+                    <VBox spacing="6.0" prefWidth="260.0" styleClass="card-compact, card-hover">
+                        <Label text="🏛️ Espaces Agents &amp; Responsables" styleClass="text-bold" wrapText="true"/>
+                        <Label text="Instruction des dossiers au guichet, supervision des indicateurs et gestion du catalogue."
+                               styleClass="text-muted" wrapText="true"/>
+                    </VBox>
+                </FlowPane>
+            </VBox>
+
+            <!-- 4. Avantages pour les citoyens -->
+            <VBox spacing="14.0" styleClass="card, card-highlight">
+                <Label text="Pourquoi utiliser SEN THIOONO DIEXNA ?" styleClass="title-large"/>
+                <HBox spacing="18.0">
+                    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                        <Label text="✓ Préparation sereine avant déplacement" styleClass="text-bold, text-primary-accent"/>
+                        <Label text="Identifiez à l'avance chaque pièce exigée afin d'éviter les dossiers incomplets et les déplacements inutiles."
+                               styleClass="body-text" wrapText="true"/>
+                    </VBox>
+                    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                        <Label text="✓ Visibilité et transparence" styleClass="text-bold, text-primary-accent"/>
+                        <Label text="Consultez les étapes dans l'ordre, le service compétent, les frais indicatifs et les délais estimatifs."
+                               styleClass="body-text" wrapText="true"/>
+                    </VBox>
+                    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                        <Label text="✓ Suivi structuré et sécurisé" styleClass="text-bold, text-primary-accent"/>
+                        <Label text="Retrouvez vos dossiers et notifications dans un espace personnel protégé et strictement confidentiel."
+                               styleClass="body-text" wrapText="true"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+        </VBox>
+
+        <!-- 5. Pied de page -->
+        <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="footer-bar">
+            <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                <Label text="SEN THIOONO DIEXNA" styleClass="text-bold"/>
+                <Label text="Assistant numérique d'accompagnement des démarches administratives — République du Sénégal"
+                       styleClass="text-muted" wrapText="true"/>
+            </VBox>
+            <HBox spacing="12.0" alignment="CENTER_RIGHT">
+                <Hyperlink text="Catalogue" onAction="#handleOpenCatalogue"/>
+                <Hyperlink text="FAQ" onAction="#handleOpenFaq"/>
+                <Hyperlink text="Connexion" onAction="#handleOpenLogin"/>
+            </HBox>
+        </HBox>
+    </VBox>
+</ScrollPane>

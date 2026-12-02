@@ -7,8 +7,7 @@
 
 <ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="sn.senthioonodiexna.controller.DashboardController"
-            fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;"
-            stylesheets="@../css/style.css">
+            fitToWidth="true" styleClass="scroll-pane-clean">
 
     <VBox spacing="24.0" style="-fx-padding: 24px;">
         <!-- Header & Scope Filter -->
@@ -28,32 +27,32 @@
         <HBox spacing="16.0">
             <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="card-stat">
                 <Label text="Total des dossiers" styleClass="text-muted"/>
-                <Label fx:id="kpiTotalLabel" text="0" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
-                <Label text="Toutes demandes confondues" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                <Label fx:id="kpiTotalLabel" text="0" styleClass="text-heading" style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+                <Label text="Toutes demandes confondues" styleClass="text-muted" style="-fx-font-size: 11px;"/>
             </VBox>
 
             <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="card-stat">
                 <Label text="En cours de traitement" styleClass="text-muted"/>
                 <Label fx:id="kpiEnCoursLabel" text="0" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #0284c7;"/>
-                <Label text="Vérification &amp; instruction" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                <Label text="Vérification &amp; instruction" styleClass="text-muted" style="-fx-font-size: 11px;"/>
             </VBox>
 
             <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="card-stat">
                 <Label text="Compléments attendus" styleClass="text-muted"/>
                 <Label fx:id="kpiComplementsLabel" text="0" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #d97706;"/>
-                <Label text="Blocage usager" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                <Label text="Blocage usager" styleClass="text-muted" style="-fx-font-size: 11px;"/>
             </VBox>
 
             <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="card-stat">
                 <Label text="Dossiers acceptés" styleClass="text-muted"/>
-                <Label fx:id="kpiAcceptesLabel" text="0" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #059669;"/>
-                <Label fx:id="tauxAcceptationLabel" text="Taux : 0%" style="-fx-font-size: 11px; -fx-text-fill: #059669; -fx-font-weight: bold;"/>
+                <Label fx:id="kpiAcceptesLabel" text="0" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #10b981;"/>
+                <Label fx:id="tauxAcceptationLabel" text="Taux : 0%" style="-fx-font-size: 11px; -fx-text-fill: #10b981; -fx-font-weight: bold;"/>
             </VBox>
 
             <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="card-stat">
                 <Label text="Dossiers rejetés" styleClass="text-muted"/>
-                <Label fx:id="kpiRejetesLabel" text="0" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #dc2626;"/>
-                <Label fx:id="tauxRejetLabel" text="Taux : 0%" style="-fx-font-size: 11px; -fx-text-fill: #dc2626; -fx-font-weight: bold;"/>
+                <Label fx:id="kpiRejetesLabel" text="0" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #ef4444;"/>
+                <Label fx:id="tauxRejetLabel" text="Taux : 0%" style="-fx-font-size: 11px; -fx-text-fill: #ef4444; -fx-font-weight: bold;"/>
             </VBox>
         </HBox>
 

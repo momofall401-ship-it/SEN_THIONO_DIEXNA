@@ -7,7 +7,8 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="sn.senthioonodiexna.controller.MainLayoutController"
-            stylesheets="@../css/style.css">
+            styleClass="surface-bg"
+            stylesheets="@../css/global.css">
 
     <!-- Sidebar Navigation -->
     <left>
@@ -25,17 +26,15 @@
                         <Label text="DIEXNA" styleClass="sidebar-subtitle"/>
                     </VBox>
                 </HBox>
-                <Label text="Démarches administratives" style="-fx-text-fill: #64748b; -fx-font-size: 10px;"/>
+                <Label text="Démarches administratives" styleClass="text-muted" style="-fx-font-size: 10px;"/>
             </VBox>
 
             <!-- Nav Links Container -->
-            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
-                        style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="scroll-pane-clean">
                 <VBox fx:id="navMenuBox" spacing="4.0">
                     <padding>
                         <Insets top="8.0" bottom="8.0" left="4.0" right="4.0"/>
                     </padding>
-                    <!-- Dynamic Navigation Buttons injected or managed by controller -->
                 </VBox>
             </ScrollPane>
 
@@ -51,13 +50,16 @@
 
     <!-- Center Main Content -->
     <center>
-        <BorderPane>
+        <BorderPane styleClass="surface-bg">
             <!-- Top Header -->
             <top>
-                <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="top-header">
+                <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="top-header">
                     <Label fx:id="pageTitleLabel" text="Tableau de bord" styleClass="title-large"/>
 
                     <Region HBox.hgrow="ALWAYS"/>
+
+                    <!-- Theme Switcher -->
+                    <Button fx:id="themeToggleBtn" text="🌙 Mode Nuit" onAction="#handleToggleTheme" styleClass="btn-theme-toggle"/>
 
                     <!-- Notifications Button with Badge -->
                     <HBox alignment="CENTER" spacing="6.0">
@@ -69,8 +71,8 @@
                     <HBox alignment="CENTER" spacing="10.0" styleClass="user-badge">
                         <Label text="👤" style="-fx-font-size: 16px;"/>
                         <VBox alignment="CENTER_LEFT">
-                            <Label fx:id="userNameLabel" text="Moussa Ba" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
-                            <Label fx:id="userRoleLabel" text="Citoyen" style="-fx-text-fill: #0f5132; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                            <Label fx:id="userNameLabel" text="Utilisateur" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                            <Label fx:id="userRoleLabel" text="Profil" styleClass="text-primary-accent" style="-fx-font-size: 10px; -fx-font-weight: bold;"/>
                         </VBox>
                     </HBox>
                 </HBox>
@@ -78,7 +80,7 @@
 
             <!-- Dynamic Content Area -->
             <center>
-                <StackPane fx:id="contentArea" style="-fx-background-color: #f8fafc;"/>
+                <StackPane fx:id="contentArea" styleClass="surface-bg"/>
             </center>
         </BorderPane>
     </center>

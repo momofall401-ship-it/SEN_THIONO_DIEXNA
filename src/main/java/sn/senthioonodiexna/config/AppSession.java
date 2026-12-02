@@ -1,5 +1,6 @@
 package sn.senthioonodiexna.config;
 
+import sn.senthioonodiexna.model.LoginProfile;
 import sn.senthioonodiexna.model.Role;
 import sn.senthioonodiexna.model.Utilisateur;
 
@@ -7,6 +8,8 @@ public class AppSession {
 
     private static AppSession instance;
     private Utilisateur currentUser;
+    private LoginProfile currentProfile;
+    private String currentSessionToken;
 
     private AppSession() {}
 
@@ -23,6 +26,22 @@ public class AppSession {
 
     public Utilisateur getCurrentUser() {
         return currentUser;
+    }
+
+    public LoginProfile getCurrentProfile() {
+        return currentProfile;
+    }
+
+    public void setCurrentProfile(LoginProfile currentProfile) {
+        this.currentProfile = currentProfile;
+    }
+
+    public String getCurrentSessionToken() {
+        return currentSessionToken;
+    }
+
+    public void setCurrentSessionToken(String currentSessionToken) {
+        this.currentSessionToken = currentSessionToken;
     }
 
     public boolean isLoggedIn() {
@@ -62,5 +81,7 @@ public class AppSession {
 
     public void clear() {
         this.currentUser = null;
+        this.currentProfile = null;
+        this.currentSessionToken = null;
     }
 }

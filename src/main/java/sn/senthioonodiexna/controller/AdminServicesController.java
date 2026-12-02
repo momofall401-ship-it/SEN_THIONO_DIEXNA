@@ -173,6 +173,7 @@ public class AdminServicesController implements Initializable {
 
     private void showAdminDialog(Administration existing) {
         Dialog<ButtonType> dialog = new Dialog<>();
+        AlertUtil.prepareDialog(dialog);
         dialog.setTitle(existing == null ? "Nouvelle Administration" : "Modifier l'administration");
 
         ButtonType okBtn = new ButtonType("Enregistrer", ButtonBar.ButtonData.OK_DONE);
@@ -226,6 +227,7 @@ public class AdminServicesController implements Initializable {
 
     private void showServiceDialog(ServiceAdministratif existing) {
         Dialog<ButtonType> dialog = new Dialog<>();
+        AlertUtil.prepareDialog(dialog);
         dialog.setTitle(existing == null ? "Nouveau Service Administratif" : "Modifier le service");
 
         ButtonType okBtn = new ButtonType("Enregistrer", ButtonBar.ButtonData.OK_DONE);

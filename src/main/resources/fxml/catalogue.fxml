@@ -6,8 +6,7 @@
 
 <ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="sn.senthioonodiexna.controller.CatalogueController"
-            fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;"
-            stylesheets="@../css/style.css">
+            fitToWidth="true" styleClass="scroll-pane-clean">
 
     <VBox spacing="20.0" style="-fx-padding: 24px;">
         <!-- Header & Search Controls -->
@@ -17,7 +16,7 @@
                     <Label text="Catalogue des démarches administratives" styleClass="title-large"/>
                     <Label text="22 démarches officielles organisées en 5 catégories — consultez les pièces requises et préparez vos dossiers." styleClass="text-muted" wrapText="true"/>
                 </VBox>
-                <Label fx:id="resultCountLabel" text="Chargement..." style="-fx-font-weight: bold; -fx-text-fill: #0f5132; -fx-font-size: 13px;"/>
+                <Label fx:id="resultCountLabel" text="Chargement..." styleClass="text-primary-accent" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
             </HBox>
 
             <HBox spacing="10.0" alignment="CENTER_LEFT">

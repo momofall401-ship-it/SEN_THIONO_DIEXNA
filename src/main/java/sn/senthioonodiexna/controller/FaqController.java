@@ -185,7 +185,8 @@ public class FaqController implements Initializable {
             sectionHeader.getStyleClass().add("category-section-header");
 
             Label catTitle = new Label(entry.getKey());
-            catTitle.setStyle("-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;");
+            catTitle.getStyleClass().add("title-medium");
+            catTitle.setStyle("-fx-font-size: 15px;");
 
             Region spacer = new Region();
             HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -210,7 +211,8 @@ public class FaqController implements Initializable {
         header.setAlignment(Pos.CENTER_LEFT);
 
         Label qLabel = new Label("❓  " + f.getQuestion());
-        qLabel.setStyle("-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #0f172a;");
+        qLabel.getStyleClass().add("text-heading");
+        qLabel.setStyle("-fx-font-weight: bold; -fx-font-size: 14px;");
         qLabel.setWrapText(true);
         HBox.setHgrow(qLabel, Priority.ALWAYS);
 
@@ -224,8 +226,7 @@ public class FaqController implements Initializable {
 
         if (f.getNomService() != null) {
             Label svcBadge = new Label(f.getNomService());
-            svcBadge.getStyleClass().add("status-badge");
-            svcBadge.setStyle("-fx-background-color: #f1f5f9; -fx-text-fill: #475569;");
+            svcBadge.getStyleClass().add("timeline-pill");
             header.getChildren().add(svcBadge);
         }
 
@@ -245,7 +246,8 @@ public class FaqController implements Initializable {
 
         Label aLabel = new Label(f.getReponse());
         aLabel.setWrapText(true);
-        aLabel.setStyle("-fx-font-size: 13px; -fx-text-fill: #334155; -fx-line-spacing: 3px; -fx-padding: 4px 0 0 24px;");
+        aLabel.getStyleClass().add("body-text");
+        aLabel.setStyle("-fx-font-size: 13px; -fx-padding: 4px 0 0 24px;");
 
         card.getChildren().addAll(header, new Separator(), aLabel);
         return card;
@@ -285,6 +287,7 @@ public class FaqController implements Initializable {
 
     private void showFaqDialog(Faq existing) {
         Dialog<ButtonType> dialog = new Dialog<>();
+        AlertUtil.prepareDialog(dialog);
         dialog.setTitle(existing == null ? "Ajouter une question FAQ" : "Modifier la question FAQ");
 
         ButtonType okBtn = new ButtonType("Enregistrer", ButtonBar.ButtonData.OK_DONE);

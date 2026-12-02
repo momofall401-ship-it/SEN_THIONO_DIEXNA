@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sn.senthioonodiexna.controller.HomeShellController"
+            styleClass="surface-bg"
+            stylesheets="@../css/global.css">
+
+    <!-- En-tête et barre de navigation publique -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="public-navbar">
+            <!-- Marque / Logo -->
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <ImageView fitHeight="36.0" fitWidth="36.0" preserveRatio="true">
+                    <image>
+                        <Image url="@../images/logo.png"/>
+                    </image>
+                </ImageView>
+                <VBox spacing="1.0">
+                    <Label text="SEN THIOONO DIEXNA" styleClass="title-medium" style="-fx-font-size: 16px;"/>
+                    <Label text="Démarches administratives au Sénégal" styleClass="text-muted" style="-fx-font-size: 10px;"/>
+                </VBox>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Liens de navigation -->
+            <HBox alignment="CENTER" spacing="8.0">
+                <Button fx:id="navHomeBtn" text="🏠 Accueil" onAction="#handleNavHome" styleClass="btn-primary"/>
+                <Button fx:id="navCatalogueBtn" text="📋 Catalogue des démarches" onAction="#handleNavCatalogue" styleClass="btn-secondary"/>
+                <Button fx:id="navFaqBtn" text="❓ FAQ" onAction="#handleNavFaq" styleClass="btn-secondary"/>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Actions : Thème, Connexion, Inscription -->
+            <HBox alignment="CENTER" spacing="10.0">
+                <Button fx:id="themeToggleBtn" text="🌙 Mode Nuit" onAction="#handleToggleTheme" styleClass="btn-theme-toggle"/>
+                <Button text="Se connecter" onAction="#handleGoToLogin" styleClass="btn-outline"/>
+                <Button text="Créer un compte" onAction="#handleGoToRegister" styleClass="btn-primary"/>
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- Zone de contenu dynamique -->
+    <center>
+        <StackPane fx:id="publicContentArea" styleClass="surface-bg"/>
+    </center>
+</BorderPane>

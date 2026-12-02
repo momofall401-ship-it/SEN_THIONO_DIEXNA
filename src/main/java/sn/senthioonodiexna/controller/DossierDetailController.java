@@ -104,20 +104,26 @@ public class DossierDetailController {
         submitDraftBtn.setManaged(isDraft);
 
         // Alertes (Rejet ou Complément)
+        alertBox.getStyleClass().removeAll("card-danger", "card-warning");
+        alertTitleLabel.getStyleClass().removeAll("alert-title-danger", "alert-title-warning");
+        alertMessageLabel.getStyleClass().removeAll("alert-text-danger", "alert-text-warning");
+
         if (dossier.getStatut() == StatutDossier.REJETE) {
             alertBox.setVisible(true);
             alertBox.setManaged(true);
-            alertBox.setStyle("-fx-background-color: #fee2e2; -fx-border-color: #ef4444; -fx-border-radius: 8px; -fx-padding: 14px;");
+            alertBox.getStyleClass().add("card-danger");
+            alertBox.setStyle("-fx-border-width: 1px; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 14px;");
             alertTitleLabel.setText("❌ Demande Rejetée (Motif obligatoire)");
-            alertTitleLabel.setStyle("-fx-text-fill: #b91c1c; -fx-font-weight: bold;");
+            alertTitleLabel.getStyleClass().add("alert-title-danger");
             alertMessageLabel.setText(dossier.getMotifRejet() != null ? dossier.getMotifRejet() : "Aucun motif spécifié.");
-            alertMessageLabel.setStyle("-fx-text-fill: #7f1d1d;");
+            alertMessageLabel.getStyleClass().add("alert-text-danger");
         } else if (dossier.getStatut() == StatutDossier.COMPLEMENT_DEMANDE) {
             alertBox.setVisible(true);
             alertBox.setManaged(true);
-            alertBox.setStyle("-fx-background-color: #fef3c7; -fx-border-color: #f59e0b; -fx-border-radius: 8px; -fx-padding: 14px;");
+            alertBox.getStyleClass().add("card-warning");
+            alertBox.setStyle("-fx-border-width: 1px; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 14px;");
             alertTitleLabel.setText("⚠️ Complément d'informations ou de pièces requis");
-            alertTitleLabel.setStyle("-fx-text-fill: #b45309; -fx-font-weight: bold;");
+            alertTitleLabel.getStyleClass().add("alert-title-warning");
 
             // Récupérer le dernier commentaire dans l'historique
             String msg = "Veuillez vérifier les pièces marquées 'Non conforme' ou 'À compléter' ci-dessous.";
@@ -128,7 +134,7 @@ public class DossierDetailController {
                 }
             }
             alertMessageLabel.setText(msg);
-            alertMessageLabel.setStyle("-fx-text-fill: #78350f;");
+            alertMessageLabel.getStyleClass().add("alert-text-warning");
         } else {
             alertBox.setVisible(false);
             alertBox.setManaged(false);
@@ -167,11 +173,12 @@ public class DossierDetailController {
             dot.getStyleClass().add("timeline-dot");
 
             Label date = new Label(DateUtil.formatDateTime(h.getDateAction()));
-            date.setStyle("-fx-font-weight: bold; -fx-text-fill: #0f172a; -fx-font-size: 12px;");
+            date.getStyleClass().add("text-heading");
+            date.setStyle("-fx-font-weight: bold; -fx-font-size: 12px;");
 
             String transition = (h.getAncienStatut() != null ? h.getAncienStatut() + " ➔ " : "") + h.getNouveauStatut();
             Label statusChange = new Label(transition);
-            statusChange.setStyle("-fx-background-color: #e2e8f0; -fx-background-radius: 4px; -fx-padding: 2px 8px; -fx-font-size: 11px; -fx-font-weight: bold;");
+            statusChange.getStyleClass().add("timeline-pill");
 
             Label author = new Label("par " + (h.getNomUtilisateur() != null ? h.getNomUtilisateur() : "Système"));
             author.getStyleClass().add("text-muted");
@@ -180,7 +187,8 @@ public class DossierDetailController {
 
             Label comment = new Label(h.getCommentaire() != null ? h.getCommentaire() : "");
             comment.setWrapText(true);
-            comment.setStyle("-fx-font-size: 12px; -fx-text-fill: #334155; -fx-padding: 0 0 0 20px;");
+            comment.getStyleClass().add("body-text");
+            comment.setStyle("-fx-font-size: 12px; -fx-padding: 0 0 0 20px;");
 
             item.getChildren().addAll(header, comment);
             historyContainer.getChildren().add(item);

@@ -207,7 +207,7 @@ public class CatalogueController implements Initializable {
                 ? "Catégorie " + index + " : "
                 : "";
         Label catTitle = new Label(prefix + categoryName);
-        catTitle.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0f172a;");
+        catTitle.getStyleClass().add("title-medium");
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -221,6 +221,7 @@ public class CatalogueController implements Initializable {
         for (Demarche d : items) {
             cardsPane.getChildren().add(createCard(d));
         }
+        sn.senthioonodiexna.util.TransitionUtil.animateCardAppear(cardsPane.getChildren());
 
         section.getChildren().addAll(header, cardsPane);
         return section;
@@ -235,7 +236,8 @@ public class CatalogueController implements Initializable {
         catBadge.getStyleClass().add("category-badge");
 
         Label title = new Label(d.getTitre());
-        title.setStyle("-fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: #0f172a;");
+        title.getStyleClass().add("text-heading");
+        title.setStyle("-fx-font-weight: bold; -fx-font-size: 15px;");
         title.setWrapText(true);
 
         Label service = new Label(d.getNomService() + " (" + d.getNomAdministration() + ")");
@@ -248,18 +250,21 @@ public class CatalogueController implements Initializable {
         }
         Label desc = new Label(descShort);
         desc.setWrapText(true);
-        desc.setStyle("-fx-font-size: 12px; -fx-text-fill: #334155;");
+        desc.getStyleClass().add("body-text");
+        desc.setStyle("-fx-font-size: 12px;");
 
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
 
         HBox meta = new HBox(12);
         Label frais = new Label("💰 " + (d.getFraisIndicatifs() != null ? d.getFraisIndicatifs() : "Gratuit"));
-        frais.setStyle("-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #0f5132;");
+        frais.getStyleClass().add("text-primary-accent");
+        frais.setStyle("-fx-font-size: 11px; -fx-font-weight: bold;");
         frais.setWrapText(true);
 
         Label delai = new Label("⏱️ " + (d.getDelaiEstime() != null ? d.getDelaiEstime() : "-"));
-        delai.setStyle("-fx-font-size: 11px; -fx-text-fill: #64748b;");
+        delai.getStyleClass().add("text-muted");
+        delai.setStyle("-fx-font-size: 11px;");
         meta.getChildren().addAll(frais, delai);
 
         HBox actions = new HBox(8);

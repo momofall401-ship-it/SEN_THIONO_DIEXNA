@@ -6,8 +6,7 @@
 
 <ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="sn.senthioonodiexna.controller.AgentDossierDetailController"
-            fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;"
-            stylesheets="@../css/style.css">
+            fitToWidth="true" styleClass="scroll-pane-clean">
 
     <VBox spacing="20.0" style="-fx-padding: 24px;">
         <!-- Top Back Navigation -->
@@ -21,7 +20,7 @@
         <VBox spacing="14.0" styleClass="card">
             <HBox alignment="CENTER_LEFT">
                 <VBox spacing="4.0">
-                    <Label fx:id="numeroSuiviLabel" text="DOSSIER N° STD-2026-XXXXX" styleClass="title-large" style="-fx-text-fill: #0f5132;"/>
+                    <Label fx:id="numeroSuiviLabel" text="DOSSIER N° STD-2026-XXXXX" styleClass="title-large, text-primary-accent"/>
                     <Label fx:id="titreDemarcheLabel" text="Démarche : Titre" styleClass="title-medium"/>
                 </VBox>
             </HBox>
@@ -53,12 +52,12 @@
                 <Label fx:id="citoyenTelLabel" text="+221 ..." style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
                 <Label text="Agent assigné :" styleClass="text-muted" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
-                <Label fx:id="agentAssigneeLabel" text="Moi" style="-fx-font-weight: bold; -fx-text-fill: #0f5132;" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                <Label fx:id="agentAssigneeLabel" text="Moi" styleClass="text-primary-accent" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
             </GridPane>
         </VBox>
 
         <!-- Workflow Status Transition Bar -->
-        <VBox spacing="10.0" styleClass="card" style="-fx-background-color: #f1f5f9;">
+        <VBox spacing="10.0" styleClass="card, surface-muted">
             <Label text="Workflow d'instruction et transition de statut" styleClass="title-medium"/>
             <Label text="Faites progresser le dossier selon les étapes de vérification administrative." styleClass="text-muted"/>
 

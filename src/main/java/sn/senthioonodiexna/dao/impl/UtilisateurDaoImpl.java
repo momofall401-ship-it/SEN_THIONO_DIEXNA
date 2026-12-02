@@ -24,14 +24,14 @@ public class UtilisateurDaoImpl implements UtilisateurDao {
 
     private static final String SELECT_BASE =
             "SELECT u.id, u.nom, u.prenom, u.email, u.telephone, u.mot_de_passe_hash, u.role, u.statut_compte, " +
-            "u.id_service, u.date_creation, s.nom AS nom_service " +
+            "u.id_service, u.numero_identification, u.date_creation, s.nom AS nom_service " +
             "FROM utilisateur u " +
             "LEFT JOIN service_administratif s ON u.id_service = s.id ";
 
     @Override
     public Utilisateur create(Utilisateur u) {
-        String sql = "INSERT INTO utilisateur (nom, prenom, email, telephone, mot_de_passe_hash, role, statut_compte, id_service) " +
-                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO utilisateur (nom, prenom, email, telephone, mot_de_passe_hash, role, statut_compte, id_service, numero_identification) " +
+                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, u.getNom());
@@ -45,6 +45,11 @@ public class UtilisateurDaoImpl implements UtilisateurDao {
                 ps.setInt(8, u.getIdService());
             } else {
                 ps.setNull(8, Types.INTEGER);
+            }
+            if (u.getNumeroIdentification() != null && !u.getNumeroIdentification().isBlank()) {
+                ps.setString(9, u.getNumeroIdentification().trim().toUpperCase());
+            } else {
+                ps.setNull(9, Types.VARCHAR);
             }
 
             int affected = ps.executeUpdate();
@@ -151,7 +156,7 @@ public class UtilisateurDaoImpl implements UtilisateurDao {
 
     @Override
     public boolean update(Utilisateur u) {
-        String sql = "UPDATE utilisateur SET nom = ?, prenom = ?, telephone = ?, role = ?, statut_compte = ?, id_service = ? " +
+        String sql = "UPDATE utilisateur SET nom = ?, prenom = ?, telephone = ?, role = ?, statut_compte = ?, id_service = ?, numero_identification = ? " +
                      "WHERE id = ?";
         try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -165,7 +170,12 @@ public class UtilisateurDaoImpl implements UtilisateurDao {
             } else {
                 ps.setNull(6, Types.INTEGER);
             }
-            ps.setInt(7, u.getId());
+            if (u.getNumeroIdentification() != null && !u.getNumeroIdentification().isBlank()) {
+                ps.setString(7, u.getNumeroIdentification().trim().toUpperCase());
+            } else {
+                ps.setNull(7, Types.VARCHAR);
+            }
+            ps.setInt(8, u.getId());
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             logger.error("Erreur lors de la mise à jour de l'utilisateur : {}", e.getMessage());
@@ -236,6 +246,7 @@ public class UtilisateurDaoImpl implements UtilisateurDao {
         if (!rs.wasNull()) {
             u.setIdService(idService);
         }
+        u.setNumeroIdentification(rs.getString("numero_identification"));
         u.setNomService(rs.getString("nom_service"));
         if (rs.getTimestamp("date_creation") != null) {
             u.setDateCreation(rs.getTimestamp("date_creation").toLocalDateTime());

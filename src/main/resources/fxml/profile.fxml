@@ -6,8 +6,7 @@
 
 <ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="sn.senthioonodiexna.controller.ProfileController"
-            fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;"
-            stylesheets="@../css/style.css">
+            fitToWidth="true" styleClass="scroll-pane-clean">
 
     <VBox spacing="20.0" style="-fx-padding: 24px;">
         <VBox spacing="4.0">
@@ -33,7 +32,7 @@
 
                     <VBox spacing="6.0">
                         <Label text="Adresse E-mail" styleClass="text-bold"/>
-                        <TextField fx:id="emailField" editable="false" style="-fx-background-color: #f1f5f9;"/>
+                        <TextField fx:id="emailField" editable="false" styleClass="readonly-field"/>
                     </VBox>
 
                     <VBox spacing="6.0">
@@ -43,7 +42,7 @@
 
                     <VBox spacing="6.0">
                         <Label text="Rôle dans l'application" styleClass="text-bold"/>
-                        <TextField fx:id="roleField" editable="false" style="-fx-background-color: #f1f5f9;"/>
+                        <TextField fx:id="roleField" editable="false" styleClass="readonly-field"/>
                     </VBox>
 
                     <Button text="Enregistrer les modifications" onAction="#handleSaveProfile"

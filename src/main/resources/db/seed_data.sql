@@ -36,13 +36,29 @@ INSERT INTO `service_administratif` (`id`, `nom`, `description`, `telephone`, `e
 -- responsable.dpaf@senthioono.sn / Pass@2026
 -- agent.dpaf@senthioono.sn / Agent@2026
 -- agent.justice@senthioono.sn / Agent@2026
+-- agent.daf@senthioono.sn / Agent@2026
 -- citoyen@gmail.com / Citoyen@2026
-INSERT INTO `utilisateur` (`id`, `nom`, `prenom`, `email`, `telephone`, `mot_de_passe_hash`, `role`, `statut_compte`, `id_service`) VALUES
-(1, 'Diop', 'Amadou', 'admin@senthioono.sn', '+221 77 100 20 30', '$2a$10$Lj34TbC.0JcAicskX9m6IOQuQTbWYJZ1bdm8rBp7rq1M4VQaPPm62', 'ADMIN', 'ACTIF', NULL),
-(2, 'Ndiaye', 'Fatou', 'responsable.dpaf@senthioono.sn', '+221 77 200 30 40', '$2a$10$0hBqNnewyivky.8XVSBCZu7ZwpQUNQOTBZGwyizLKNmYJZasd7YEy', 'RESPONSABLE', 'ACTIF', 2),
-(3, 'Fall', 'Moussa', 'agent.dpaf@senthioono.sn', '+221 78 300 40 50', '$2a$10$x979zkjGAJwuWPGELtm/3O84CCvHZAnirVR.0VAvuKHpouYXyi3Hy', 'AGENT', 'ACTIF', 2),
-(4, 'Sow', 'Aïssatou', 'agent.justice@senthioono.sn', '+221 76 400 50 60', '$2a$10$x979zkjGAJwuWPGELtm/3O84CCvHZAnirVR.0VAvuKHpouYXyi3Hy', 'AGENT', 'ACTIF', 1),
-(5, 'Ba', 'Ousmane', 'citoyen@gmail.com', '+221 77 555 12 34', '$2a$10$ptnNV49/qwUZ1oh6rg9lTe0KtMedLo4Vnnb.d8QUa0cMiRk/0IgTu', 'CITOYEN', 'ACTIF', NULL);
+-- citoyen2@gmail.com / Citoyen@2026
+INSERT INTO `utilisateur` (`id`, `nom`, `prenom`, `email`, `telephone`, `mot_de_passe_hash`, `role`, `statut_compte`, `id_service`, `numero_identification`) VALUES
+(1, 'Diop', 'Amadou', 'admin@senthioono.sn', '+221 77 100 20 30', '$2a$10$Lj34TbC.0JcAicskX9m6IOQuQTbWYJZ1bdm8rBp7rq1M4VQaPPm62', 'ADMIN', 'ACTIF', NULL, 'ADM-2026-001'),
+(2, 'Ndiaye', 'Fatou', 'responsable.dpaf@senthioono.sn', '+221 77 200 30 40', '$2a$10$0hBqNnewyivky.8XVSBCZu7ZwpQUNQOTBZGwyizLKNmYJZasd7YEy', 'RESPONSABLE', 'ACTIF', 2, 'RES-2026-001'),
+(3, 'Fall', 'Moussa', 'agent.dpaf@senthioono.sn', '+221 78 300 40 50', '$2a$10$x979zkjGAJwuWPGELtm/3O84CCvHZAnirVR.0VAvuKHpouYXyi3Hy', 'AGENT', 'ACTIF', 2, 'DPAF-2026-001'),
+(4, 'Sow', 'Aïssatou', 'agent.justice@senthioono.sn', '+221 76 400 50 60', '$2a$10$x979zkjGAJwuWPGELtm/3O84CCvHZAnirVR.0VAvuKHpouYXyi3Hy', 'AGENT', 'ACTIF', 1, 'JUS-2026-001'),
+(5, 'Ba', 'Ousmane', 'citoyen@gmail.com', '+221 77 555 12 34', '$2a$10$ptnNV49/qwUZ1oh6rg9lTe0KtMedLo4Vnnb.d8QUa0cMiRk/0IgTu', 'CITOYEN', 'ACTIF', NULL, NULL),
+(6, 'Sarr', 'Ibrahima', 'agent.daf@senthioono.sn', '+221 77 450 60 70', '$2a$10$x979zkjGAJwuWPGELtm/3O84CCvHZAnirVR.0VAvuKHpouYXyi3Hy', 'AGENT', 'ACTIF', 3, 'DAF-2026-001'),
+(7, 'Diallo', 'Mariama', 'citoyen2@gmail.com', '+221 77 666 77 88', '$2a$10$ptnNV49/qwUZ1oh6rg9lTe0KtMedLo4Vnnb.d8QUa0cMiRk/0IgTu', 'CITOYEN', 'ACTIF', NULL, NULL);
+
+-- 3bis. HABILITATIONS (Numéros d'identification uniques pour comptes Agent DAF & Admin/Responsable)
+INSERT INTO `habilitation_agent` (`id`, `numero_identification`, `role_attribue`, `id_service`, `est_utilise`, `id_utilisateur`) VALUES
+(1, 'ADM-2026-001', 'ADMIN', NULL, 1, 1),
+(2, 'RES-2026-001', 'RESPONSABLE', 2, 1, 2),
+(3, 'DPAF-2026-001', 'AGENT', 2, 1, 3),
+(4, 'JUS-2026-001', 'AGENT', 1, 1, 4),
+(5, 'DAF-2026-001', 'AGENT', 3, 1, 6),
+(6, 'DAF-2026-002', 'AGENT', 3, 0, NULL),
+(7, 'DAF-2026-003', 'AGENT', 3, 0, NULL),
+(8, 'RES-2026-002', 'RESPONSABLE', 3, 0, NULL),
+(9, 'ADM-2026-002', 'ADMIN', NULL, 0, NULL);
 
 -- 4. PIÈCES REQUISES
 INSERT INTO `piece` (`id`, `nom`, `description`, `formats_acceptes`) VALUES

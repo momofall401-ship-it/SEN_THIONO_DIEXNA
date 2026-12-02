@@ -6,15 +6,14 @@
 
 <ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="sn.senthioonodiexna.controller.CitizenHomeController"
-            fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;"
-            stylesheets="@../css/style.css">
+            fitToWidth="true" styleClass="scroll-pane-clean">
 
     <VBox spacing="24.0" style="-fx-padding: 24px;">
         <!-- Hero Banner -->
-        <VBox spacing="14.0" style="-fx-background-color: linear-gradient(to right, #0f5132, #146c43); -fx-background-radius: 12px; -fx-padding: 30px;">
-            <Label text="Bienvenue sur Sen Thioono Diexna" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        <VBox spacing="14.0" styleClass="hero-banner">
+            <Label text="Bienvenue sur Sen Thioono Diexna" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
             <Label text="Préparez vos démarches administratives, complétez votre checklist et suivez vos dossiers en temps réel."
-                   style="-fx-font-size: 13px; -fx-text-fill: #d1e7dd;"/>
+                   styleClass="hero-subtitle"/>
 
             <!-- Quick Search Bar -->
             <HBox spacing="10.0" alignment="CENTER_LEFT" maxWidth="600.0" style="-fx-padding: 6px 0 0 0;">
@@ -29,19 +28,19 @@
             <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="card-stat">
                 <Label text="Dossiers en cours" styleClass="text-muted"/>
                 <Label fx:id="dossiersEnCoursLabel" text="0" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #0284c7;"/>
-                <Label text="Déposés ou en instruction" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                <Label text="Déposés ou en instruction" styleClass="text-muted" style="-fx-font-size: 11px;"/>
             </VBox>
 
             <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="card-stat">
                 <Label text="Compléments attendus" styleClass="text-muted"/>
                 <Label fx:id="complementsLabel" text="0" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #d97706;"/>
-                <Label text="Pièces à rectifier d'urgence" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                <Label text="Pièces à rectifier d'urgence" styleClass="text-muted" style="-fx-font-size: 11px;"/>
             </VBox>
 
             <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="card-stat">
                 <Label text="Dossiers acceptés" styleClass="text-muted"/>
-                <Label fx:id="dossiersAcceptesLabel" text="0" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #059669;"/>
-                <Label text="Prêts pour retrait" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                <Label fx:id="dossiersAcceptesLabel" text="0" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #10b981;"/>
+                <Label text="Prêts pour retrait" styleClass="text-muted" style="-fx-font-size: 11px;"/>
             </VBox>
         </HBox>
 
@@ -51,7 +50,7 @@
                 <Label text="Démarches administratives courantes" styleClass="title-medium"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Hyperlink text="Voir tout le catalogue →" onAction="#handleViewAllCatalogue"
-                           style="-fx-text-fill: #0f5132; -fx-font-weight: bold;"/>
+                           style="-fx-font-weight: bold;"/>
             </HBox>
 
             <FlowPane fx:id="popularDemarchesBox" hgap="16.0" vgap="16.0"/>
@@ -63,7 +62,7 @@
                 <Label text="Mes demandes récentes" styleClass="title-medium"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Hyperlink text="Gérer mes dossiers →" onAction="#handleViewAllDossiers"
-                           style="-fx-text-fill: #0f5132; -fx-font-weight: bold;"/>
+                           style="-fx-font-weight: bold;"/>
             </HBox>
 
             <TableView fx:id="recentDossiersTable" prefHeight="200.0">

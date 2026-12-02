@@ -6,8 +6,7 @@
 
 <ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="sn.senthioonodiexna.controller.DossierDetailController"
-            fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;"
-            stylesheets="@../css/style.css">
+            fitToWidth="true" styleClass="scroll-pane-clean">
 
     <VBox spacing="20.0" style="-fx-padding: 24px;">
         <!-- Top Back Navigation & Actions -->
@@ -23,7 +22,7 @@
         <VBox spacing="14.0" styleClass="card">
             <HBox alignment="CENTER_LEFT">
                 <VBox spacing="4.0">
-                    <Label fx:id="numeroSuiviLabel" text="DOSSIER N° STD-2026-XXXXX" styleClass="title-large" style="-fx-text-fill: #0f5132;"/>
+                    <Label fx:id="numeroSuiviLabel" text="DOSSIER N° STD-2026-XXXXX" styleClass="title-large, text-primary-accent"/>
                     <Label fx:id="demarcheLabel" text="Démarche : Nom de la démarche" styleClass="title-medium"/>
                 </VBox>
                 <Region HBox.hgrow="ALWAYS"/>

@@ -102,7 +102,8 @@ public class DemarcheDetailController {
 
             if (dp.getInstructions() != null && !dp.getInstructions().isBlank()) {
                 Label instructions = new Label("ℹ️ " + dp.getInstructions());
-                instructions.setStyle("-fx-font-size: 11px; -fx-text-fill: #64748b; -fx-padding: 0 0 0 24px;");
+                instructions.getStyleClass().add("text-muted");
+                instructions.setStyle("-fx-font-size: 11px; -fx-padding: 0 0 0 24px;");
                 itemBox.getChildren().add(instructions);
             }
 
@@ -169,11 +170,13 @@ public class DemarcheDetailController {
 
             VBox textCol = new VBox(3);
             Label stepTitle = new Label(e.getTitre());
-            stepTitle.setStyle("-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #0f172a;");
+            stepTitle.getStyleClass().add("text-heading");
+            stepTitle.setStyle("-fx-font-weight: bold; -fx-font-size: 13px;");
 
             Label stepDesc = new Label(e.getDescription() != null ? e.getDescription() : "");
             stepDesc.setWrapText(true);
-            stepDesc.setStyle("-fx-font-size: 12px; -fx-text-fill: #475569;");
+            stepDesc.getStyleClass().add("body-text");
+            stepDesc.setStyle("-fx-font-size: 12px;");
 
             textCol.getChildren().addAll(stepTitle, stepDesc);
             stepRow.getChildren().addAll(circle, textCol);
@@ -200,7 +203,7 @@ public class DemarcheDetailController {
     public void handleSaveDraft() {
         Utilisateur user = AppSession.getInstance().getCurrentUser();
         if (user == null) {
-            AlertUtil.showWarning("Authentification requise", "Veuillez vous connecter pour enregistrer un dossier.");
+            promptLoginForAction();
             return;
         }
 
@@ -217,7 +220,7 @@ public class DemarcheDetailController {
     public void handleSubmitDossier() {
         Utilisateur user = AppSession.getInstance().getCurrentUser();
         if (user == null) {
-            AlertUtil.showWarning("Authentification requise", "Veuillez vous connecter pour déposer un dossier.");
+            promptLoginForAction();
             return;
         }
 
@@ -238,6 +241,17 @@ public class DemarcheDetailController {
             } catch (Exception e) {
                 AlertUtil.showError("Erreur", "Impossible de déposer le dossier : " + e.getMessage());
             }
+        }
+    }
+
+    private void promptLoginForAction() {
+        boolean goToLogin = AlertUtil.showConfirmation(
+                "Connexion requise",
+                "Connectez-vous à votre espace Citoyen",
+                "Pour enregistrer ou déposer un dossier et obtenir votre numéro de suivi officiel, veuillez vous connecter. Voulez-vous ouvrir la page de connexion ?"
+        );
+        if (goToLogin) {
+            ViewNavigator.switchScene("/fxml/login.fxml", "Sen Thioono Diexna — Connexion", 960, 660);
         }
     }
 

@@ -6,8 +6,7 @@
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="sn.senthioonodiexna.controller.MesDossiersController"
-      spacing="20.0" style="-fx-padding: 24px;"
-      stylesheets="@../css/style.css">
+      spacing="20.0" style="-fx-padding: 24px;">
 
     <!-- Header & Controls -->
     <HBox alignment="CENTER_LEFT" spacing="16.0">

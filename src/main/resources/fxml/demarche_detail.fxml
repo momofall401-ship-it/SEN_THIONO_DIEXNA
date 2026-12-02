@@ -6,8 +6,7 @@
 
 <ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="sn.senthioonodiexna.controller.DemarcheDetailController"
-            fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;"
-            stylesheets="@../css/style.css">
+            fitToWidth="true" styleClass="scroll-pane-clean">
 
     <VBox spacing="20.0" style="-fx-padding: 24px;">
         <!-- Top Back Navigation -->
@@ -28,32 +27,32 @@
             <Separator/>
 
             <!-- Metadata Pills -->
-            <HBox spacing="20.0" alignment="CENTER_LEFT" style="-fx-background-color: #f8fafc; -fx-padding: 12px; -fx-background-radius: 8px;">
+            <HBox spacing="20.0" alignment="CENTER_LEFT" styleClass="surface-muted" style="-fx-padding: 12px; -fx-background-radius: 8px;">
                 <VBox spacing="2.0">
                     <Label text="Frais indicatifs" styleClass="text-muted"/>
-                    <Label fx:id="fraisLabel" text="500 FCFA" style="-fx-font-weight: bold; -fx-text-fill: #0f5132;"/>
+                    <Label fx:id="fraisLabel" text="500 FCFA" styleClass="text-primary-accent" style="-fx-font-weight: bold;"/>
                 </VBox>
                 <Separator orientation="VERTICAL"/>
                 <VBox spacing="2.0">
                     <Label text="Délai estimé" styleClass="text-muted"/>
-                    <Label fx:id="delaiLabel" text="24 à 48 heures" style="-fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                    <Label fx:id="delaiLabel" text="24 à 48 heures" styleClass="text-heading" style="-fx-font-weight: bold;"/>
                 </VBox>
                 <Separator orientation="VERTICAL"/>
                 <VBox spacing="2.0">
                     <Label text="Coordonnées du service" styleClass="text-muted"/>
-                    <Label fx:id="contactLabel" text="+221 33 821 12 45" style="-fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                    <Label fx:id="contactLabel" text="+221 33 821 12 45" styleClass="text-heading" style="-fx-font-weight: bold;"/>
                 </VBox>
             </HBox>
 
             <!-- Description & Conditions -->
             <VBox spacing="8.0">
                 <Label text="Description de la procédure" styleClass="title-medium"/>
-                <Label fx:id="descriptionLabel" text="Description complète..." wrapText="true" style="-fx-line-spacing: 4px;"/>
+                <Label fx:id="descriptionLabel" text="Description complète..." wrapText="true" styleClass="body-text"/>
             </VBox>
 
             <VBox spacing="8.0">
                 <Label text="Conditions d'éligibilité et prérequis" styleClass="title-medium"/>
-                <Label fx:id="conditionsLabel" text="Conditions..." wrapText="true" style="-fx-line-spacing: 4px;"/>
+                <Label fx:id="conditionsLabel" text="Conditions..." wrapText="true" styleClass="body-text"/>
             </VBox>
         </VBox>
 
@@ -66,7 +65,7 @@
                 </VBox>
                 <Region HBox.hgrow="ALWAYS"/>
                 <VBox alignment="CENTER_RIGHT" spacing="2.0">
-                    <Label fx:id="checklistProgressLabel" text="0 / 0 pièce prête (0%)" style="-fx-font-weight: bold; -fx-text-fill: #0f5132;"/>
+                    <Label fx:id="checklistProgressLabel" text="0 / 0 pièce prête (0%)" styleClass="text-primary-accent" style="-fx-font-weight: bold;"/>
                     <ProgressBar fx:id="checklistProgressBar" prefWidth="200.0" progress="0.0"/>
                 </VBox>
             </HBox>

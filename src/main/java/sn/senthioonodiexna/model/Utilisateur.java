@@ -12,6 +12,7 @@ public class Utilisateur {
     private Role role = Role.CITOYEN;
     private StatutCompte statutCompte = StatutCompte.ACTIF;
     private Integer idService;
+    private String numeroIdentification;
     private String nomService;
     private LocalDateTime dateCreation;
 
@@ -72,6 +73,9 @@ public class Utilisateur {
 
     public Integer getIdService() { return idService; }
     public void setIdService(Integer idService) { this.idService = idService; }
+
+    public String getNumeroIdentification() { return numeroIdentification; }
+    public void setNumeroIdentification(String numeroIdentification) { this.numeroIdentification = numeroIdentification; }
 
     public String getNomService() { return nomService; }
     public void setNomService(String nomService) { this.nomService = nomService; }

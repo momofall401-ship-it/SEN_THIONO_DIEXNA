@@ -180,11 +180,12 @@ public class AgentDossierDetailController {
             dot.getStyleClass().add("timeline-dot");
 
             Label date = new Label(DateUtil.formatDateTime(h.getDateAction()));
-            date.setStyle("-fx-font-weight: bold; -fx-text-fill: #0f172a; -fx-font-size: 12px;");
+            date.getStyleClass().add("text-heading");
+            date.setStyle("-fx-font-weight: bold; -fx-font-size: 12px;");
 
             String transition = (h.getAncienStatut() != null ? h.getAncienStatut() + " ➔ " : "") + h.getNouveauStatut();
             Label statusChange = new Label(transition);
-            statusChange.setStyle("-fx-background-color: #e2e8f0; -fx-background-radius: 4px; -fx-padding: 2px 8px; -fx-font-size: 11px; -fx-font-weight: bold;");
+            statusChange.getStyleClass().add("timeline-pill");
 
             Label author = new Label("par " + (h.getNomUtilisateur() != null ? h.getNomUtilisateur() : "Système"));
             author.getStyleClass().add("text-muted");
@@ -193,7 +194,8 @@ public class AgentDossierDetailController {
 
             Label comment = new Label(h.getCommentaire() != null ? h.getCommentaire() : "");
             comment.setWrapText(true);
-            comment.setStyle("-fx-font-size: 12px; -fx-text-fill: #334155; -fx-padding: 0 0 0 20px;");
+            comment.getStyleClass().add("body-text");
+            comment.setStyle("-fx-font-size: 12px; -fx-padding: 0 0 0 20px;");
 
             item.getChildren().addAll(header, comment);
             historyContainer.getChildren().add(item);

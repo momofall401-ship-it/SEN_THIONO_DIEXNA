@@ -1,0 +1,327 @@
+/* =====================================================================
+   SEN THIOONO DIEXNA — MODE SOLEIL (THÈME CLAIR)
+   ===================================================================== */
+
+.root {
+    -fx-background-color: #f4f6f8;
+    -fx-text-fill: #0f172a;
+}
+
+.surface-bg {
+    -fx-background-color: #f4f6f8;
+}
+
+.surface-muted {
+    -fx-background-color: #eef2f6;
+}
+
+.label {
+    -fx-text-fill: #1e293b;
+}
+
+.title-large, .text-heading {
+    -fx-text-fill: #0f172a;
+}
+
+.title-medium {
+    -fx-text-fill: #1e293b;
+}
+
+.text-muted {
+    -fx-text-fill: #64748b;
+}
+
+.body-text {
+    -fx-text-fill: #334155;
+}
+
+.text-primary-accent {
+    -fx-text-fill: #0f5132;
+}
+
+/* === CARTES === */
+.card, .card-stat, .card-compact, .checklist-item {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e2e8f0;
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.05), 8, 0, 0, 2);
+}
+
+.card-hover:hover {
+    -fx-border-color: #0f5132;
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 81, 50, 0.14), 14, 0, 0, 4);
+}
+
+.card-highlight {
+    -fx-background-color: #f0fdf4;
+    -fx-border-color: #86efac;
+}
+
+.card-warning {
+    -fx-background-color: #fffbeb;
+    -fx-border-color: #fcd34d;
+}
+
+.card-danger {
+    -fx-background-color: #fef2f2;
+    -fx-border-color: #fca5a5;
+}
+
+.hero-banner {
+    -fx-background-color: linear-gradient(to right, #0f5132, #146c43);
+    -fx-background-radius: 14px;
+    -fx-padding: 30px;
+}
+.hero-banner .label {
+    -fx-text-fill: #ffffff;
+}
+.hero-banner .hero-subtitle {
+    -fx-text-fill: #d1fae5;
+}
+
+/* === BOUTONS === */
+.btn-primary {
+    -fx-background-color: #0f5132;
+    -fx-text-fill: #ffffff;
+}
+.btn-primary:hover {
+    -fx-background-color: #146c43;
+}
+.btn-primary:pressed {
+    -fx-background-color: #0b3d26;
+}
+
+.btn-secondary {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #1e293b;
+}
+.btn-secondary:hover {
+    -fx-background-color: #cbd5e1;
+}
+
+.btn-outline {
+    -fx-border-color: #0f5132;
+    -fx-text-fill: #0f5132;
+}
+.btn-outline:hover {
+    -fx-background-color: #ecfdf5;
+}
+
+.btn-danger {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: #ffffff;
+}
+.btn-danger:hover {
+    -fx-background-color: #b91c1c;
+}
+
+.btn-accent {
+    -fx-background-color: #d4af37;
+    -fx-text-fill: #0f172a;
+}
+.btn-accent:hover {
+    -fx-background-color: #c49f28;
+}
+
+.btn-theme-toggle {
+    -fx-background-color: #f1f5f9;
+    -fx-border-color: #cbd5e1;
+    -fx-text-fill: #0f172a;
+}
+.btn-theme-toggle:hover {
+    -fx-background-color: #e2e8f0;
+    -fx-border-color: #0f5132;
+}
+
+.btn-eye {
+    -fx-text-fill: #64748b;
+}
+.btn-eye:hover {
+    -fx-text-fill: #0f5132;
+    -fx-background-color: #f1f5f9;
+}
+
+/* === PROFILS CONNEXION === */
+.profile-card {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #cbd5e1;
+}
+.profile-card:hover {
+    -fx-border-color: #0f5132;
+    -fx-background-color: #f0fdf4;
+}
+.profile-card-active {
+    -fx-background-color: #ecfdf5;
+    -fx-border-color: #0f5132;
+}
+
+/* === CHAMPS === */
+.text-field, .password-field, .combo-box, .text-area {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-text-fill: #0f172a;
+    -fx-prompt-text-fill: #94a3b8;
+}
+.text-field:focused, .password-field:focused, .combo-box:focused, .text-area:focused {
+    -fx-border-color: #0f5132;
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 81, 50, 0.15), 4, 0, 0, 0);
+}
+.text-area .content {
+    -fx-background-color: #ffffff;
+}
+.combo-box .list-cell {
+    -fx-text-fill: #0f172a;
+    -fx-background-color: transparent;
+}
+.combo-box-popup .list-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+}
+.combo-box-popup .list-view .list-cell:hover,
+.combo-box-popup .list-view .list-cell:selected {
+    -fx-background-color: #ecfdf5;
+    -fx-text-fill: #0f5132;
+}
+
+/* === NAVIGATION & ENTÊTE === */
+.auth-brand-panel {
+    -fx-background-color: #0f172a;
+}
+.auth-brand-panel .label {
+    -fx-text-fill: #ffffff;
+}
+
+.sidebar {
+    -fx-background-color: #0f172a;
+}
+.sidebar-brand {
+    -fx-border-color: transparent transparent #1e293b transparent;
+}
+.sidebar-title {
+    -fx-text-fill: #ffffff;
+}
+.sidebar-subtitle {
+    -fx-text-fill: #d4af37;
+}
+.sidebar .text-muted {
+    -fx-text-fill: #94a3b8;
+}
+.nav-button {
+    -fx-text-fill: #cbd5e1;
+}
+.nav-button:hover {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #ffffff;
+}
+.nav-button-active {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #34d399;
+    -fx-border-color: transparent transparent transparent #34d399;
+}
+
+.top-header, .public-navbar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #e2e8f0 transparent;
+}
+
+.user-badge {
+    -fx-background-color: #f1f5f9;
+}
+
+.footer-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e2e8f0 transparent transparent transparent;
+}
+
+/* === CATÉGORIES === */
+.category-chip {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #334155;
+    -fx-border-color: #cbd5e1;
+}
+.category-chip:hover {
+    -fx-background-color: #e2e8f0;
+    -fx-border-color: #0f5132;
+}
+.category-chip-active {
+    -fx-background-color: #0f5132;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #0f5132;
+}
+.category-badge {
+    -fx-background-color: #ecfdf5;
+    -fx-text-fill: #0f5132;
+    -fx-border-color: #a7f3d0;
+}
+.category-section-header {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e2e8f0 #e2e8f0 #e2e8f0 #0f5132;
+}
+
+/* === TABLEVIEW === */
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e2e8f0;
+}
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #f8fafc;
+}
+.table-view .column-header {
+    -fx-border-color: transparent transparent #e2e8f0 transparent;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #475569;
+    -fx-font-weight: bold;
+}
+.table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #0f172a;
+}
+.table-row-cell:odd {
+    -fx-background-color: #f8fafc;
+}
+.table-row-cell:hover {
+    -fx-background-color: #ecfdf5;
+    -fx-cursor: hand;
+}
+.table-row-cell:selected {
+    -fx-background-color: #d1fae5;
+}
+.table-row-cell:selected .text {
+    -fx-fill: #0f172a;
+}
+
+/* === DIALOGUES & CHECKBOX & SCROLLBAR === */
+.dialog-pane {
+    -fx-background-color: #ffffff;
+}
+.dialog-pane .header-panel {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: transparent transparent #e2e8f0 transparent;
+}
+.check-box {
+    -fx-text-fill: #0f172a;
+}
+.timeline-item {
+    -fx-border-color: transparent transparent transparent #0f5132;
+}
+.timeline-dot {
+    -fx-background-color: #0f5132;
+}
+.timeline-pill {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #0f172a;
+}
+.alert-title-danger, .alert-text-danger {
+    -fx-text-fill: #b91c1c;
+}
+.alert-title-warning, .alert-text-warning {
+    -fx-text-fill: #b45309;
+}
+.readonly-field {
+    -fx-background-color: #f1f5f9;
+}
+.hyperlink {
+    -fx-text-fill: #0f5132;
+}

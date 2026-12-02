@@ -13,6 +13,7 @@ import sn.senthioonodiexna.model.Utilisateur;
 import sn.senthioonodiexna.service.AuthService;
 import sn.senthioonodiexna.service.NotificationService;
 import sn.senthioonodiexna.util.AlertUtil;
+import sn.senthioonodiexna.util.ThemeManager;
 import sn.senthioonodiexna.util.ViewNavigator;
 
 import java.net.URL;
@@ -27,6 +28,8 @@ public class MainLayoutController implements Initializable {
     @FXML private Label userNameLabel;
     @FXML private Label userRoleLabel;
     @FXML private Label notificationBadge;
+    @FXML private Button themeToggleBtn;
+    @FXML private Button profileNavBtn;
     @FXML private StackPane contentArea;
 
     private final AuthService authService = new AuthService();
@@ -38,6 +41,7 @@ public class MainLayoutController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         ViewNavigator.setMainLayoutController(this);
+        ThemeManager.updateToggleButton(themeToggleBtn);
         refreshUserInfo();
         buildNavigation();
         loadInitialView();
@@ -56,7 +60,13 @@ public class MainLayoutController implements Initializable {
         Utilisateur user = AppSession.getInstance().getCurrentUser();
         if (user != null) {
             userNameLabel.setText(user.getNomComplet());
-            userRoleLabel.setText(user.getRole().getLibelle());
+            if (user.getRole() == Role.ADMIN || user.getRole() == Role.RESPONSABLE) {
+                userRoleLabel.setText("Admin & Responsable — " + user.getRole().getLibelle());
+            } else if (user.getRole() == Role.AGENT) {
+                userRoleLabel.setText("Agent DAF" + (user.getNomService() != null ? " — " + user.getNomService() : ""));
+            } else {
+                userRoleLabel.setText(user.getRole().getLibelle());
+            }
         }
     }
 
@@ -85,25 +95,23 @@ public class MainLayoutController implements Initializable {
         Role role = user.getRole();
 
         if (role == Role.CITOYEN) {
-            addNavButton("🏠  Accueil", "/fxml/citizen_home.fxml", "Accueil");
+            addNavButton("🏠  Accueil Citoyen", "/fxml/citizen_home.fxml", "Espace Citoyen");
             addNavButton("📋  Catalogue démarches", "/fxml/catalogue.fxml", "Catalogue des démarches");
             addNavButton("📁  Mes dossiers", "/fxml/mes_dossiers.fxml", "Mes dossiers en cours");
             addNavButton("❓  Foire aux questions", "/fxml/faq.fxml", "Foire aux questions (FAQ)");
         } else if (role == Role.AGENT) {
-            addNavButton("📁  Dossiers du service", "/fxml/agent_dossiers.fxml", "Gestion des dossiers");
+            addNavButton("📁  Dossiers du service", "/fxml/agent_dossiers.fxml", "Espace Agent DAF — Dossiers");
             addNavButton("📋  Catalogue démarches", "/fxml/catalogue.fxml", "Catalogue des démarches");
             addNavButton("❓  Foire aux questions", "/fxml/faq.fxml", "Foire aux questions (FAQ)");
-        } else if (role == Role.RESPONSABLE) {
-            addNavButton("📊  Tableau de bord", "/fxml/dashboard.fxml", "Tableau de bord de supervision");
-            addNavButton("📁  Dossiers du service", "/fxml/agent_dossiers.fxml", "Supervision des dossiers");
+        } else if (role == Role.RESPONSABLE || role == Role.ADMIN) {
+            // Espace unifié Admin & Responsable
+            addNavButton("📊  Tableau de bord", "/fxml/dashboard.fxml", "Tableau de bord — Admin & Responsable");
+            addNavButton("📁  Supervision des dossiers", "/fxml/agent_dossiers.fxml", "Supervision des dossiers");
             addNavButton("📋  Catalogue démarches", "/fxml/catalogue.fxml", "Catalogue des démarches");
-            addNavButton("❓  Foire aux questions", "/fxml/faq.fxml", "Foire aux questions (FAQ)");
-        } else if (role == Role.ADMIN) {
-            addNavButton("📊  Tableau de bord", "/fxml/dashboard.fxml", "Tableau de bord général");
-            addNavButton("📋  Gestion des démarches", "/fxml/admin_demarches.fxml", "Administration des démarches");
-            addNavButton("🏛️  Services & Ministères", "/fxml/admin_services.fxml", "Gestion des services");
-            addNavButton("👥  Gestion des comptes", "/fxml/admin_users.fxml", "Administration des utilisateurs");
-            addNavButton("❓  Gestion de la FAQ", "/fxml/faq.fxml", "Administration de la FAQ");
+            addNavButton("🛠️  Gestion des démarches", "/fxml/admin_demarches.fxml", "Gestion des démarches");
+            addNavButton("🏛️  Services & Ministères", "/fxml/admin_services.fxml", "Services & Ministères");
+            addNavButton("👥  Gestion des comptes", "/fxml/admin_users.fxml", "Gestion des comptes");
+            addNavButton("❓  Gestion de la FAQ", "/fxml/faq.fxml", "Gestion de la FAQ");
         }
     }
 
@@ -140,6 +148,14 @@ public class MainLayoutController implements Initializable {
     }
 
     @FXML
+    public void handleToggleTheme() {
+        if (contentArea.getScene() != null) {
+            ThemeManager.toggleTheme(contentArea.getScene());
+            ThemeManager.updateToggleButton(themeToggleBtn);
+        }
+    }
+
+    @FXML
     public void handleNavNotifications() {
         setActiveButton(null);
         setPageTitle("Mes Notifications");
@@ -148,7 +164,7 @@ public class MainLayoutController implements Initializable {
 
     @FXML
     public void handleNavProfile() {
-        setActiveButton(null);
+        setActiveButton(profileNavBtn);
         setPageTitle("Mon Profil Utilisateur");
         ViewNavigator.loadContent("/fxml/profile.fxml");
     }
@@ -162,7 +178,7 @@ public class MainLayoutController implements Initializable {
         );
         if (confirm) {
             authService.logout();
-            ViewNavigator.switchScene("/fxml/login.fxml", "Sen Thioono Diexna — Connexion", 900, 680);
+            ViewNavigator.switchScene("/fxml/login.fxml", "Sen Thioono Diexna — Connexion", 960, 660);
         }
     }
 }

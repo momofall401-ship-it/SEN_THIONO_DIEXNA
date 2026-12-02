@@ -205,6 +205,7 @@ public class AdminDemarchesController implements Initializable {
 
     private void showDemarcheDialog(Demarche existing) {
         Dialog<ButtonType> dialog = new Dialog<>();
+        AlertUtil.prepareDialog(dialog);
         dialog.setTitle(existing == null ? "Créer une nouvelle démarche" : "Modifier la démarche");
         dialog.setHeaderText("Renseignez les informations officielles de la démarche");
 
