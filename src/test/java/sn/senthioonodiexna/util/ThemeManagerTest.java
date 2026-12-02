@@ -4,7 +4,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.prefs.AbstractPreferences;
-import java.util.prefs.Preferences;
 import java.util.HashMap;
 import java.util.Map;
 
