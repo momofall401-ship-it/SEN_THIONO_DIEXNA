@@ -123,7 +123,7 @@ public class AuthService {
             );
         }
 
-        String cleanNum = numeroIdentification.trim().toUpperCase();
+        String cleanNum = normalizeNumeroId(numeroIdentification);
         Optional<HabilitationAgent> optHab = habilitationDao.findByNumero(cleanNum);
         if (optHab.isEmpty()) {
             throw new SecurityException(
@@ -174,14 +174,18 @@ public class AuthService {
         }
 
         String cleanEmail = email.trim().toLowerCase();
+        String normalizedIdent = normalizeNumeroId(email);
         String machineInfo = resolveMachineInfo();
         String profilCode = selectedProfile != null ? selectedProfile.name() : null;
 
         Optional<Utilisateur> optUser = utilisateurDao.findByEmail(cleanEmail);
+        if (optUser.isEmpty() && !normalizedIdent.isEmpty()) {
+            optUser = utilisateurDao.findByNumeroIdentification(normalizedIdent);
+        }
         if (optUser.isEmpty()) {
             sessionDao.logAuthEvent(null, cleanEmail, profilCode, "CONNEXION_REFUSEE",
                     "Compte introuvable.", machineInfo);
-            throw new IllegalArgumentException("Identifiants incorrects (e-mail ou mot de passe invalide).");
+            throw new IllegalArgumentException("Identifiants incorrects (e-mail, identifiant ou mot de passe invalide).");
         }
 
         Utilisateur user = optUser.get();
@@ -216,7 +220,9 @@ public class AuthService {
                         "Numéro d'identification unique non fourni.", machineInfo);
                 throw new IllegalArgumentException(MSG_NUMERO_ID_OBLIGATOIRE);
             }
-            if (user.getNumeroIdentification() == null || !user.getNumeroIdentification().equalsIgnoreCase(numeroIdentification.trim())) {
+            String expectedNum = normalizeNumeroId(user.getNumeroIdentification());
+            String providedNum = normalizeNumeroId(numeroIdentification);
+            if (expectedNum.isEmpty() || !expectedNum.equals(providedNum)) {
                 sessionDao.logAuthEvent(user.getId(), cleanEmail, profilCode, "CONNEXION_REFUSEE",
                         "Numéro d'identification unique incorrect.", machineInfo);
                 throw new SecurityException(MSG_NUMERO_ID_INVALIDE);
@@ -295,6 +301,17 @@ public class AuthService {
         if (role == Role.AGENT) return LoginProfile.AGENT_DAF;
         if (role == Role.ADMIN || role == Role.RESPONSABLE) return LoginProfile.ADMIN_RESPONSABLE;
         return LoginProfile.CITOYEN;
+    }
+
+    private static String normalizeNumeroId(String raw) {
+        if (raw == null) return "";
+        return raw.trim()
+                .replace('\u2013', '-')
+                .replace('\u2014', '-')
+                .replace('\u2212', '-')
+                .replaceAll("\\s*-\\s*", "-")
+                .replaceAll("\\s+", "")
+                .toUpperCase();
     }
 
     private synchronized void startHeartbeat(String token) {

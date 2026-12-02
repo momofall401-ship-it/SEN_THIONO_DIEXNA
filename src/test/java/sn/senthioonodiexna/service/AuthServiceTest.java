@@ -191,6 +191,14 @@ class AuthServiceTest {
     }
 
     @Test
+    @DisplayName("Connexion pro tolérant les espaces/casse/tirets et la saisie du N° comme identifiant")
+    void testProLoginWithNumeroAsIdentifierAndNormalizedFormat() {
+        Utilisateur loggedById = authService.login("daf-2026-001", "Pro@2026", LoginProfile.AGENT_DAF, " daf \u2013 2026 - 001 ");
+        assertEquals("agent.daf@senthioono.sn", loggedById.getEmail());
+        authService.logout();
+    }
+
+    @Test
     @DisplayName("Connexions simultanées autorisées pour plusieurs citoyens")
     void testMultipleCitizensCanConnectSimultaneously() {
         AuthService poste1 = new AuthService(mockDao, sharedSessionDao, sharedHabilitationDao);

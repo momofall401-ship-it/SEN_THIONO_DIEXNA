@@ -103,6 +103,24 @@ public class UtilisateurDaoImpl implements UtilisateurDao {
     }
 
     @Override
+    public Optional<Utilisateur> findByNumeroIdentification(String numeroIdentification) {
+        if (numeroIdentification == null || numeroIdentification.isBlank()) return Optional.empty();
+        String sql = SELECT_BASE + "WHERE UPPER(u.numero_identification) = ?";
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, numeroIdentification.trim().toUpperCase());
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return Optional.of(mapResultSet(rs));
+                }
+            }
+        } catch (SQLException e) {
+            logger.error("Erreur lors de la recherche par numéro d'identification : {}", e.getMessage());
+        }
+        return Optional.empty();
+    }
+
+    @Override
     public List<Utilisateur> findAll() {
         List<Utilisateur> list = new ArrayList<>();
         String sql = SELECT_BASE + "ORDER BY u.nom, u.prenom";

@@ -166,9 +166,29 @@ public class DatabaseConfig {
                     logger.info("Colonne 'numero_identification' ajoutée automatiquement à utilisateur.");
                 }
             }
+            ensureDefaultHabilitations(stmt);
         } catch (SQLException e) {
             logger.warn("Vérification des tables de sécurité ignorée : {}", e.getMessage());
         }
+    }
+
+    private static void ensureDefaultHabilitations(Statement stmt) throws SQLException {
+        stmt.executeUpdate("UPDATE `utilisateur` SET `numero_identification` = 'ADM-2026-001' WHERE `email` = 'admin@senthioono.sn' AND (`numero_identification` IS NULL OR `numero_identification` = '')");
+        stmt.executeUpdate("UPDATE `utilisateur` SET `numero_identification` = 'RES-2026-001' WHERE `email` = 'responsable.dpaf@senthioono.sn' AND (`numero_identification` IS NULL OR `numero_identification` = '')");
+        stmt.executeUpdate("UPDATE `utilisateur` SET `numero_identification` = 'DPAF-2026-001' WHERE `email` = 'agent.dpaf@senthioono.sn' AND (`numero_identification` IS NULL OR `numero_identification` = '')");
+        stmt.executeUpdate("UPDATE `utilisateur` SET `numero_identification` = 'JUS-2026-001' WHERE `email` = 'agent.justice@senthioono.sn' AND (`numero_identification` IS NULL OR `numero_identification` = '')");
+        stmt.executeUpdate("UPDATE `utilisateur` SET `numero_identification` = 'DAF-2026-001' WHERE `email` = 'agent.daf@senthioono.sn' AND (`numero_identification` IS NULL OR `numero_identification` = '')");
+
+        stmt.executeUpdate("INSERT IGNORE INTO `habilitation_agent` (`numero_identification`, `role_attribue`, `id_service`, `est_utilise`) VALUES " +
+                "('ADM-2026-001', 'ADMIN', NULL, 1)," +
+                "('RES-2026-001', 'RESPONSABLE', 2, 1)," +
+                "('DPAF-2026-001', 'AGENT', 2, 1)," +
+                "('JUS-2026-001', 'AGENT', 1, 1)," +
+                "('DAF-2026-001', 'AGENT', 3, 1)," +
+                "('DAF-2026-002', 'AGENT', 3, 0)," +
+                "('DAF-2026-003', 'AGENT', 3, 0)," +
+                "('RES-2026-002', 'RESPONSABLE', 2, 0)," +
+                "('ADM-2026-002', 'ADMIN', NULL, 0)");
     }
 
     private static void ensureCategorieColumn(Connection conn, String tableName, String defaultValue, String afterColumn) {
