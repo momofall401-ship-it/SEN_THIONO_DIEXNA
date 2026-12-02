@@ -1,5 +1,6 @@
 package sn.senthioonodiexna.controller;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -42,6 +43,11 @@ public class DemarcheDetailController {
     private final Map<DemarchePiece, CheckBox> pieceCheckBoxMap = new HashMap<>();
 
     public void setDemarche(Demarche demarche) {
+        if (!AppSession.getInstance().isLoggedIn()) {
+            Platform.runLater(() ->
+                    ViewNavigator.switchScene("/fxml/login.fxml", "Sen Thioono Diexna — Connexion", 960, 660));
+            return;
+        }
         this.demarche = demarche;
         renderDemarche();
     }

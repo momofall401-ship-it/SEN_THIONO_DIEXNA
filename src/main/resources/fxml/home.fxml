@@ -32,13 +32,11 @@
 
                 <!-- Boutons d'action -->
                 <FlowPane hgap="12.0" vgap="10.0" style="-fx-padding: 6px 0 0 0;">
-                    <Button text="🔍 Découvrir les démarches" onAction="#handleDiscoverDemarches"
+                    <Button text="🔐 Se connecter pour accéder au catalogue" onAction="#handleOpenLogin"
                             styleClass="btn-accent" style="-fx-padding: 10px 20px; -fx-font-size: 13px;"/>
-                    <Button text="📋 Consulter le catalogue" onAction="#handleOpenCatalogue"
+                    <Button text="👤 Créer un compte" onAction="#handleOpenRegister"
                             styleClass="btn-secondary" style="-fx-padding: 10px 20px; -fx-font-size: 13px;"/>
-                    <Button text="🔐 Se connecter" onAction="#handleOpenLogin"
-                            styleClass="btn-secondary" style="-fx-padding: 10px 20px; -fx-font-size: 13px;"/>
-                    <Button text="👤 Créer un compte citoyen" onAction="#handleOpenRegister"
+                    <Button text="❓ Consulter la FAQ" onAction="#handleOpenFaq"
                             styleClass="btn-secondary" style="-fx-padding: 10px 20px; -fx-font-size: 13px;"/>
                 </FlowPane>
             </VBox>
@@ -93,7 +91,7 @@
                 <FlowPane fx:id="featuresPane" hgap="16.0" vgap="16.0">
                     <VBox spacing="6.0" prefWidth="260.0" styleClass="card-compact, card-hover">
                         <Label text="📋 Catalogue des démarches" styleClass="text-bold" wrapText="true"/>
-                        <Label text="22 démarches officielles classées en 5 catégories avec recherche et filtres par service."
+                        <Label text="22 démarches officielles classées en 5 catégories avec recherche et filtres (accessible après connexion)."
                                styleClass="text-muted" wrapText="true"/>
                     </VBox>
 
@@ -173,7 +171,7 @@
                        styleClass="text-muted" wrapText="true"/>
             </VBox>
             <HBox spacing="12.0" alignment="CENTER_RIGHT">
-                <Hyperlink text="Catalogue" onAction="#handleOpenCatalogue"/>
+                <Hyperlink text="Créer un compte" onAction="#handleOpenRegister"/>
                 <Hyperlink text="FAQ" onAction="#handleOpenFaq"/>
                 <Hyperlink text="Connexion" onAction="#handleOpenLogin"/>
             </HBox>

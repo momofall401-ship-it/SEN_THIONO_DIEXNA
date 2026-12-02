@@ -3,6 +3,7 @@ package sn.senthioonodiexna.controller;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.layout.FlowPane;
+import sn.senthioonodiexna.config.AppSession;
 import sn.senthioonodiexna.util.TransitionUtil;
 import sn.senthioonodiexna.util.ViewNavigator;
 
@@ -46,10 +47,14 @@ public class HomeController implements Initializable {
 
     @FXML
     public void handleOpenRegister() {
-        ViewNavigator.switchScene("/fxml/register.fxml", "Sen Thioono Diexna — Inscription Citoyen", 960, 680);
+        ViewNavigator.switchScene("/fxml/register.fxml", "Sen Thioono Diexna — Inscription", 960, 680);
     }
 
     private void navigatePublicOrPrivate(String fxmlPath) {
+        if (!AppSession.getInstance().isLoggedIn() && !ViewNavigator.isPublicView(fxmlPath)) {
+            ViewNavigator.promptAccountRequired("Vous devez posséder un compte et être connecté pour consulter le catalogue des démarches.");
+            return;
+        }
         if (ViewNavigator.getHomeShellController() != null) {
             ViewNavigator.getHomeShellController().loadView(fxmlPath);
         } else {

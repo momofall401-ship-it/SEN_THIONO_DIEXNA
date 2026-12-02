@@ -7,6 +7,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
+import sn.senthioonodiexna.config.AppSession;
 import sn.senthioonodiexna.util.AlertUtil;
 import sn.senthioonodiexna.util.ThemeManager;
 import sn.senthioonodiexna.util.TransitionUtil;
@@ -19,7 +20,6 @@ import java.util.ResourceBundle;
 public class HomeShellController implements Initializable {
 
     @FXML private Button navHomeBtn;
-    @FXML private Button navCatalogueBtn;
     @FXML private Button navFaqBtn;
     @FXML private Button themeToggleBtn;
     @FXML private StackPane publicContentArea;
@@ -37,6 +37,10 @@ public class HomeShellController implements Initializable {
     }
 
     public void loadView(String fxmlPath) {
+        if (!AppSession.getInstance().isLoggedIn() && !ViewNavigator.isPublicView(fxmlPath)) {
+            ViewNavigator.promptAccountRequired("Vous devez posséder un compte et être connecté pour consulter le catalogue des démarches.");
+            return;
+        }
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
             Parent view = loader.load();
@@ -49,7 +53,6 @@ public class HomeShellController implements Initializable {
 
     private void updateActiveNav(String fxmlPath) {
         setNavStyle(navHomeBtn, fxmlPath != null && fxmlPath.contains("home.fxml"));
-        setNavStyle(navCatalogueBtn, fxmlPath != null && (fxmlPath.contains("catalogue") || fxmlPath.contains("demarche_detail")));
         setNavStyle(navFaqBtn, fxmlPath != null && fxmlPath.contains("faq"));
     }
 
@@ -62,11 +65,6 @@ public class HomeShellController implements Initializable {
     @FXML
     public void handleNavHome() {
         loadView("/fxml/home.fxml");
-    }
-
-    @FXML
-    public void handleNavCatalogue() {
-        loadView("/fxml/catalogue.fxml");
     }
 
     @FXML

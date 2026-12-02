@@ -4,6 +4,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import org.slf4j.Logger;
@@ -13,11 +16,20 @@ import sn.senthioonodiexna.controller.HomeShellController;
 import sn.senthioonodiexna.controller.MainLayoutController;
 
 import java.io.IOException;
+import java.util.Optional;
+import java.util.Set;
 import java.util.function.Consumer;
 
 public class ViewNavigator {
 
     private static final Logger logger = LoggerFactory.getLogger(ViewNavigator.class);
+    private static final Set<String> PUBLIC_VIEWS = Set.of(
+            "/fxml/home_shell.fxml",
+            "/fxml/home.fxml",
+            "/fxml/faq.fxml",
+            "/fxml/login.fxml",
+            "/fxml/register.fxml"
+    );
 
     private static Stage primaryStage;
     private static MainLayoutController mainLayoutController;
@@ -47,12 +59,44 @@ public class ViewNavigator {
         return homeShellController;
     }
 
+    public static boolean isPublicView(String fxmlPath) {
+        return fxmlPath != null && PUBLIC_VIEWS.contains(fxmlPath.trim());
+    }
+
+    public static void promptAccountRequired(String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        AlertUtil.prepareDialog(alert);
+        alert.setTitle("Compte requis");
+        alert.setHeaderText("Connexion requise pour consulter le catalogue");
+        alert.setContentText(message != null && !message.isBlank()
+                ? message
+                : "Vous devez disposer d'un compte et être connecté pour consulter le catalogue des démarches et leurs fiches détaillées.");
+
+        ButtonType btnLogin = new ButtonType("Se connecter");
+        ButtonType btnRegister = new ButtonType("Créer un compte");
+        ButtonType btnCancel = new ButtonType("Fermer", ButtonBar.ButtonData.CANCEL_CLOSE);
+        alert.getButtonTypes().setAll(btnLogin, btnRegister, btnCancel);
+
+        Optional<ButtonType> choice = alert.showAndWait();
+        if (choice.isPresent()) {
+            if (choice.get() == btnLogin) {
+                switchScene("/fxml/login.fxml", "Sen Thioono Diexna — Connexion", 960, 660);
+            } else if (choice.get() == btnRegister) {
+                switchScene("/fxml/register.fxml", "Sen Thioono Diexna — Inscription", 960, 680);
+            }
+        }
+    }
+
     // Basculer l'ensemble de la scène avec cadrage viewport, thème actif et fondu doux
     public static void switchScene(String fxmlPath, String title, int preferredWidth, int preferredHeight) {
         switchScene(fxmlPath, title, preferredWidth, preferredHeight, null);
     }
 
     public static <T> void switchScene(String fxmlPath, String title, int preferredWidth, int preferredHeight, Consumer<T> controllerConsumer) {
+        if (!AppSession.getInstance().isLoggedIn() && !isPublicView(fxmlPath)) {
+            promptAccountRequired("Vous devez posséder un compte et être connecté pour accéder au catalogue ou à l'espace personnel.");
+            return;
+        }
         try {
             FXMLLoader loader = new FXMLLoader(ViewNavigator.class.getResource(fxmlPath));
             Parent root = loader.load();
@@ -128,6 +172,10 @@ public class ViewNavigator {
     // Charger une sous-vue dans la zone centrale (espace connecté ou espace public d'accueil)
     public static <T> T loadContent(String fxmlPath, Consumer<T> controllerConsumer) {
         boolean isLoggedIn = AppSession.getInstance().isLoggedIn();
+        if (!isLoggedIn && !isPublicView(fxmlPath)) {
+            promptAccountRequired("Vous devez posséder un compte et être connecté pour consulter le catalogue des démarches.");
+            return null;
+        }
 
         if (isLoggedIn && mainLayoutController == null) {
             switchScene("/fxml/main_layout.fxml", "Sen Thioono Diexna — Espace de travail", 1220, 760);

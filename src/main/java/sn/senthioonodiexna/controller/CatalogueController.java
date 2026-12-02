@@ -1,5 +1,6 @@
 package sn.senthioonodiexna.controller;
 
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -10,6 +11,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import sn.senthioonodiexna.config.AppSession;
 import sn.senthioonodiexna.dao.ServiceDao;
 import sn.senthioonodiexna.dao.impl.ServiceDaoImpl;
 import sn.senthioonodiexna.model.Demarche;
@@ -46,6 +48,11 @@ public class CatalogueController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        if (!AppSession.getInstance().isLoggedIn()) {
+            Platform.runLater(() ->
+                    ViewNavigator.switchScene("/fxml/login.fxml", "Sen Thioono Diexna — Connexion", 960, 660));
+            return;
+        }
         setupCategoryFilter();
         setupServiceFilter();
         buildCategoryChips();
